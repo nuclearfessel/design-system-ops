@@ -16,7 +16,7 @@
 - [ ] Token artifacts (CSS vars, JS, DTCG, Style Dictionary, other)
 - [ ] Docs host (Storybook, Histoire, custom, none)
 - [ ] Existing lint/test/a11y
-- [ ] `ds.profile.json`, contracts dir, `check*` scripts, Cursor rules
+- [ ] `ds.profile.json`, contracts dir, `check*` scripts, agent/repo rules for Check!/New!/Go!
 - [ ] System status / metrics artifacts
 - [ ] Monitor sibling or `FIGMA_CONSOLE_MONITOR_ROOT`
 
@@ -38,7 +38,7 @@
 | Some ops files only | `--mode fill-gaps` |
 | Contracts | schema + stubs from Figma masters and/or export map |
 | Checks | `templates/scripts/check` via profile paths |
-| Cursor rules | Check! / New! / Go! / branches with profile file keys |
+| Agent / repo rules | Check! / New! / Go! / branches with profile file keys |
 | Status | system-status + metrics stubs |
 | Monitor | `report-monitor` + env/sibling path |
 

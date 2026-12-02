@@ -16,7 +16,8 @@ For systems that already have Figma + implementation + tokens + docs (any stack)
 - Force React, Storybook, or CSS custom properties
 - Overwrite product sources or docs stories
 - Fake Agree for unpaired Figma/code gaps
+- Change or ship the Figma Console Monitor app (report packs only — see `monitor.md`)
 
 ## Success
 
-Ops connected: profile present, contracts pairing started, Check! runnable, monitor soft-sync available, product code untouched.
+Ops connected: profile present, contracts pairing started, Check! runnable, monitor soft-sync available, product code and monitor app untouched.

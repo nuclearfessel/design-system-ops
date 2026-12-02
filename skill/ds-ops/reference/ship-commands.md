@@ -15,11 +15,13 @@ If on default branch before edits (and user did not say New!), create a short fe
 
 ## Go!
 
-1. On feature branch: build published packages if this session changed them (profile-defined); commit with status/diff/log protocol; no secrets, no `.tmp/`, no empty commit.
+Applies only to the **target design system** (or the design-system-ops kit when that is the workspace). **Never** New!/Go! the Figma Console Monitor app — ds-ops may report status packs into it, not ship it.
+
+1. On feature branch: build published packages if this session changed them (profile-defined); commit with status/diff/log protocol; no secrets, no `.tmp/`, no empty commit. Do not stage monitor-repo paths.
 2. Merge into default branch (PR or local merge); do not force-push default.
 3. Push default branch.
 4. Release/tag only when consumer package impact (or user asked).
-5. Delete other local/remote branches except default (+ tags).
+5. Delete other local/remote branches except default (+ tags) **in the target repo only**.
 6. Report SHAs, push, release status, deleted branches.
 
 If Check! + Go! together: Check! first; stop ship on gate failure unless user ordered otherwise.

@@ -3,9 +3,10 @@ name: ds-ops
 description: >-
   Stack-agnostic design-system ops: inventory maturity (Figma-only infancy,
   partial, disconnected Carbon-class, wired), draft ds.profile.json, scaffold or
-  connect contracts/Check!/New!/Go!/Figma Console MCP/monitor rails without
-  rewriting product code. Use when wiring or booting a design system, connecting
-  Carbon-like stacks, Figma-only libraries, Check!, or Figma Console Monitor.
+  connect contracts/Check!/New!/Go!/Figma Console MCP rails without rewriting
+  product code. May report status packs into Figma Console Monitor; never edits
+  or ships the monitor. Use when wiring or booting a design system, connecting
+  Carbon-like stacks, Figma-only libraries, or Check!.
 disable-model-invocation: true
 ---
 
@@ -20,6 +21,7 @@ Ops layer for design systems. **Not** a UI framework. Simple DS is one adapter.
 3. Load or draft `ds.profile.json` (stack-agnostic adapter).
 4. Classify stage → scaffold/connect → run **enabled** gate lanes only.
 5. Never invent Figma Agree from packs/snapshots. Never rewrite product components to “look like Simple DS.”
+6. **Figma Console Monitor is read/report-only from this skill.** Soft-sync status packs into it when present. Never edit, scaffold into, commit, merge, push, release, or otherwise ship the monitor app (`figma-console-monitor`). Monitor changes are out of scope for ds-ops — only the target design system ships.
 
 ## Stages
 
@@ -51,3 +53,4 @@ From the `design-system-ops` kit root:
 - Live Bridge only for Figma pass/fail; reconnect + `refreshCache` before Foundations audit.
 - Burn findings you can fix; defer with blockers (tokens-only Foundations false positives, product API mismatches on disconnected systems).
 - Soft-skip monitor if absent; do not pretend monitor updated.
+- Never change the Figma Console Monitor codebase or ship it via New!/Go!/Check!; report packs only.

@@ -8,7 +8,7 @@ Quoting “Check!” while explaining is not a command. When the user runs **Che
 2. **Live Bridge only** — `figma_reconnect`, diagnose, list open files; `figma_get_variables` with `refreshCache: true` before Foundations audit. No packs/snapshots as truth.
 3. Enable toolsets: inspect, components, parity, docs, extraction, variables, assets (+ debug if needed).
 4. Fix findings you can (all severities). Defer only with blockers.
-5. Write `.tmp/figma-system-status.json`, refresh system-status/metrics when those lanes are enabled, report monitor (soft-skip if missing).
+5. Write `.tmp/figma-system-status.json`, refresh system-status/metrics when those lanes are enabled, **report** status into the Figma Console Monitor when present (soft-skip if missing). Reporting must not edit or ship the monitor app — see `monitor.md`.
 
 ## A. Offline (enabled lanes only)
 
@@ -41,7 +41,7 @@ Library parity: fail on published `figmaOnly` masters that are not composition a
 
 ## C. Status + monitor
 
-Record live outcomes; `check:system-status`; monitor soft-skip only when absent.
+Record live outcomes; `check:system-status`; **report** packs into Figma Console Monitor when present (soft-skip if absent). Do not edit or ship the monitor — see `monitor.md`.
 
 ## Burn report
 

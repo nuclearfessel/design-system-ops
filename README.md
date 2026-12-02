@@ -7,9 +7,11 @@ Stack-agnostic **ops kit** for design systems at any maturity:
 | Infancy (Figma-only) | Libraries in Figma Desktop Bridge; little or no code |
 | Partial | Some implementation + Figma; missing ops lanes |
 | Disconnected | Full product DS (e.g. Carbon-class) without Check!/contracts/monitor wiring |
-| Wired mature | Profile + contracts + enabled checks + Console MCP + monitor |
+| Wired mature | Profile + contracts + enabled checks + Console MCP + monitor report hook |
 
 Simple DS is one **adapter example**, not the product. React, Web Components, Vue, mixed monorepos, or Figma-only all use `ds.profile.json`.
+
+**Figma Console Monitor** is a separate observer app. This kit may soft-sync status packs into it; it must never edit, commit, or ship the monitor.
 
 ## Install the Cursor skill
 

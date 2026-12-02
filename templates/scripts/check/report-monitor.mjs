@@ -1,4 +1,8 @@
 #!/usr/bin/env node
+/**
+ * Report-only: push a status pack into Figma Console Monitor when present.
+ * Never edit, commit, or ship the monitor app from design-system ops.
+ */
 import fs from 'node:fs'
 import path from 'node:path'
 import { createRequire } from 'node:module'

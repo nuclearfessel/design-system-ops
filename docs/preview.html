@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>design-system-ops</title>
+  <link rel="icon" href="brand/Favicon/favicon.svg" type="image/svg+xml" />
+  <style>
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("brand/Font/JetBrainsMono.ttf") format("truetype");
+      font-weight: 100 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --paper: #f4f4f1;
+      --ink: #111111;
+      --mute: #5c5c56;
+      --rule: #d7d7cf;
+      --wired: #14b86a;
+      --check: #f2553d;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.5;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--ink);
+      text-underline-offset: 3px;
+    }
+
+    a:hover { color: var(--wired); }
+
+    code {
+      font-family: inherit;
+      font-size: 0.92em;
+    }
+
+    .hero {
+      width: 100%;
+      background: #f2efe8;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero img {
+      display: block;
+      width: min(1280px, 100%);
+      height: auto;
+      margin: 0 auto;
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    .lede {
+      margin: 0 0 28px;
+      max-width: 62ch;
+    }
+
+    h1, h2 {
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+    }
+
+    ol.install {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      max-width: 62ch;
+    }
+
+    ol.install > li {
+      margin: 0 0 22px;
+      padding: 0;
+    }
+
+    ol.install .n {
+      display: block;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    ol.install p {
+      margin: 0 0 8px;
+      color: var(--mute);
+    }
+
+    ol.install ul {
+      margin: 8px 0 0;
+      padding-left: 1.1rem;
+      color: var(--mute);
+    }
+
+    pre {
+      margin: 10px 0 0;
+      padding: 12px 14px;
+      background: #ecece6;
+      border: 1px solid var(--rule);
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+
+    dl {
+      margin: 0;
+      max-width: 62ch;
+    }
+
+    dt, dd {
+      margin: 0;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    dt {
+      font-weight: 800;
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    dd {
+      color: var(--mute);
+      padding-top: 4px;
+    }
+
+    .check { color: var(--check); }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      color: var(--mute);
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <img
+      src="brand/directions/B-gatehouse.svg"
+      alt="design-system-ops — the ops layer for design systems"
+    />
+  </div>
+
+  <main>
+    <p class="lede">
+      Not a UI kit. A gate, a playbook, and contracts that work with React, Web Components, Vue — or Figma alone — through <code>ds.profile.json</code>.
+    </p>
+
+    <h1>Install &amp; use</h1>
+    <ol class="install">
+      <li>
+        <span class="n">1. Prerequisites</span>
+        <ul>
+          <li>Node.js ≥ 20</li>
+          <li>This kit next to the target design-system repo</li>
+          <li>Figma Desktop + Figma Console MCP / Desktop Bridge for Figma gates</li>
+          <li>Optional: <code>figma-console-monitor</code> sibling for status reporting only</li>
+        </ul>
+      </li>
+      <li>
+        <span class="n">2. Attach an agent</span>
+        <p>Add this repo (or <code>AGENTS.md</code> + <code>playbook/</code>) to the agent’s context and tell it to follow <code>AGENTS.md</code>.</p>
+      </li>
+      <li>
+        <span class="n">3. Classify, then apply templates</span>
+        <p>From the kit root — do not restyle product components:</p>
+        <pre>node bin/apply-templates.mjs --mode greenfield|connect|fill-gaps \
+  --target &lt;dsRoot&gt; --profile &lt;profile.json&gt;</pre>
+      </li>
+      <li>
+        <span class="n">4. Operate</span>
+        <p>Pair contracts, then say the commands only when you mean them.</p>
+      </li>
+    </ol>
+
+    <h2>Commands</h2>
+    <dl>
+      <dt class="check">Check!</dt>
+      <dd>Gate enabled lanes — offline scripts plus live Figma Console. Fix findings. Do not commit.</dd>
+      <dt>New!</dt>
+      <dd>Recreate branch <code>updates-fixes</code> from the latest default branch.</dd>
+      <dt>Go!</dt>
+      <dd>Ship the target design system, or this kit. Never ship <code>figma-console-monitor</code>.</dd>
+    </dl>
+
+    <footer>
+      Local preview of the main README
+    </footer>
+  </main>
+</body>
+</html>

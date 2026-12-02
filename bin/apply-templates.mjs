@@ -140,7 +140,7 @@ copyFile(
 // Check scripts
 copyDirFiles(path.join(kitRoot, 'templates/scripts/check'), scriptsDest, { force })
 
-// Cursor rules
+// Optional IDE rules (Cursor .cursor/rules when templates exist)
 copyDirFiles(path.join(kitRoot, 'templates/cursor-rules'), path.join(targetRoot, '.cursor/rules'), {
   force,
 })

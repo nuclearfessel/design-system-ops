@@ -12,7 +12,7 @@ Allowed from ds-ops / Check! / Go! on a target DS:
 Forbidden:
 
 - Edit files under `figma-console-monitor` (or `FIGMA_CONSOLE_MONITOR_ROOT`) except via that sync API’s own pack outputs if they land in monitor `.tmp`/pack paths the sync owns
-- Scaffold Cursor rules, contracts, or check scripts into the monitor
+- Scaffold agent/repo rules, contracts, or check scripts into the monitor
 - `git commit` / merge / push / release / tag / branch cleanup in the monitor repo
 - Treat New! / Go! as applying to the monitor
 - “Fix” monitor UI, Electron, scoring, or packaging as part of a DS ops session

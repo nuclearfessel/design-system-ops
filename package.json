@@ -2,7 +2,7 @@
   "name": "design-system-ops",
   "version": "0.1.0",
   "private": true,
-  "description": "Stack-agnostic design-system ops kit: Check!/New!/Go!, contracts pairing, Figma Console MCP, monitor sync",
+  "description": "Stack-agnostic design-system ops kit: AGENTS.md + playbook, Check!/New!/Go!, contracts, Figma Console MCP, monitor report-only",
   "type": "module",
   "bin": {
     "ds-ops-install-skill": "./bin/install-skill.mjs",

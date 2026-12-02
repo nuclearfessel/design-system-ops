@@ -5,7 +5,7 @@ For systems that already have Figma + implementation + tokens + docs (any stack)
 ## Do
 
 1. Map trees into `ds.profile.json` (`stack`, paths, export strategy, docs, tokens, Figma keys).
-2. Apply `--mode connect` overlay: profile, contracts schema, check scripts, Cursor rules, system-status stubs, monitor reporter.
+2. Apply `--mode connect` overlay: profile, contracts schema, check scripts, agent/repo rules, system-status stubs, monitor reporter.
 3. Add/pair contracts for each public component identity; attach `figma.nodeId` via Console MCP when unambiguous.
 4. Wire `npm`/`pnpm`/`yarn` `check` scripts without removing their lint/test.
 5. Run enabled Check! lanes; burn overlay-fixable findings; defer product API mismatches with blockers.

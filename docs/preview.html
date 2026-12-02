@@ -68,11 +68,6 @@
       padding: 28px 24px 72px;
     }
 
-    .lede {
-      margin: 0 0 28px;
-      max-width: 62ch;
-    }
-
     h1, h2 {
       margin: 0 0 12px;
       font-size: 13px;
@@ -150,14 +145,6 @@
     }
 
     .check { color: var(--check); }
-
-    footer {
-      margin-top: 40px;
-      padding-top: 16px;
-      border-top: 1px solid var(--rule);
-      color: var(--mute);
-      font-size: 11px;
-    }
   </style>
 </head>
 <body>
@@ -169,11 +156,31 @@
   </div>
 
   <main>
-    <p class="lede">
-      Not a UI kit. A gate, a playbook, and contracts that work with React, Web Components, Vue — or Figma alone — through <code>ds.profile.json</code>.
-    </p>
+    <h1>How the skills work</h1>
+    <ol class="install">
+      <li>
+        <span class="n">1. Plain Markdown, any agent</span>
+        <p>Put <code>AGENTS.md</code> + <code>playbook/</code> in the agent’s context. Tell it to follow <code>AGENTS.md</code>. Same skills on any host — not a UI kit, not one framework.</p>
+      </li>
+      <li>
+        <span class="n">2. The profile is the adapter</span>
+        <p><code>ds.profile.json</code> on the target design system names paths, Figma keys, tokens, docs, and which check lanes are on. React, Web Components, Vue, mixed, or Figma-only — same skills, different profile.</p>
+      </li>
+      <li>
+        <span class="n">3. Same loop on every system</span>
+        <p>Inventory → classify maturity → profile → scaffold/connect → pair contracts → <strong>Check!</strong> → <strong>New!</strong> / <strong>Go!</strong> when you say so. Work in the target DS root; keep this kit for <code>bin/apply-templates.mjs</code>.</p>
+      </li>
+      <li>
+        <span class="n">4. Commands are human-gated</span>
+        <p>Quoting Check!/New!/Go! while explaining is not a command. The skills only run those gates when you say them.</p>
+      </li>
+      <li>
+        <span class="n">5. Health truth is live</span>
+        <p>Offline checks follow enabled profile lanes. Figma pass/fail is live Console / Desktop Bridge. Monitor packs are reports, not truth — and the monitor app is never shipped.</p>
+      </li>
+    </ol>
 
-    <h1>Install &amp; use</h1>
+    <h2>Install &amp; use</h2>
     <ol class="install">
       <li>
         <span class="n">1. Prerequisites</span>
@@ -189,13 +196,13 @@
         <p>Add this repo (or <code>AGENTS.md</code> + <code>playbook/</code>) to the agent’s context and tell it to follow <code>AGENTS.md</code>.</p>
       </li>
       <li>
-        <span class="n">3. Classify, then apply templates</span>
+        <span class="n">3. Classify, then connect</span>
         <p>From the kit root — do not restyle product components:</p>
         <pre>node bin/apply-templates.mjs --mode greenfield|connect|fill-gaps \
   --target &lt;dsRoot&gt; --profile &lt;profile.json&gt;</pre>
       </li>
       <li>
-        <span class="n">4. Operate</span>
+        <span class="n">4. Check health and ship</span>
         <p>Pair contracts, then say the commands only when you mean them.</p>
       </li>
     </ol>
@@ -203,16 +210,12 @@
     <h2>Commands</h2>
     <dl>
       <dt class="check">Check!</dt>
-      <dd>Gate enabled lanes — offline scripts plus live Figma Console. Fix findings. Do not commit.</dd>
+      <dd>Gate the design system — offline scripts plus live Figma Console. Fix findings. Do not commit.</dd>
       <dt>New!</dt>
       <dd>Recreate branch <code>updates-fixes</code> from the latest default branch.</dd>
       <dt>Go!</dt>
-      <dd>Ship the target design system, or this kit. Never ship <code>figma-console-monitor</code>.</dd>
+      <dd>Ship the target design system. Never ship <code>figma-console-monitor</code>.</dd>
     </dl>
-
-    <footer>
-      Local preview of the main README
-    </footer>
   </main>
 </body>
 </html>

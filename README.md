@@ -4,34 +4,42 @@
 
 ---
 
+## How the skills work
+
+These are **design-system ops skills**, not a UI kit and not tied to one framework.
+
+1. **Plain Markdown, any agent.** Put `AGENTS.md` + `playbook/` in the agent’s context (any IDE or host). Tell it to follow `AGENTS.md`. No product-specific install is required for the skills to run.
+2. **The profile is the adapter.** `ds.profile.json` on the **target** design system names that system’s paths, Figma keys, token format, docs host, and which check lanes are on. React, Web Components, Vue, mixed monorepos, or Figma-only — same skills, different profile.
+3. **Same loop on every system.** Inventory → classify maturity → profile → scaffold/connect → pair contracts → gate with **Check!** → ship with **New!** / **Go!** when you say so. The agent works in the target DS root; this kit stays available for `bin/apply-templates.mjs`.
+4. **Commands are human-gated.** Quoting Check!/New!/Go! while explaining is not a command. The skills only run those gates when you say them.
+5. **Health truth is live.** Offline checks follow enabled lanes in the profile. Figma pass/fail comes from Figma Console / Desktop Bridge. Monitor packs and snapshots are reports, not truth. The monitor app itself is never edited or shipped.
+
+Canonical load order: [`AGENTS.md`](AGENTS.md) → [`playbook/`](playbook/README.md) → the reference you need for the current step.
+
+---
+
 ## Install & use
 
 ### 1. Prerequisites
 
 - Node.js **≥ 20**
-- This kit cloned next to (or reachable from) the **target** design-system repo
+- This kit next to (or reachable from) the **target** design-system repo
 - For Figma gates: **Figma Desktop** + **[Figma Console MCP](https://docs.figma-console-mcp.southleft.com/) / Desktop Bridge** — not the official Figma plugin MCP
 - Optional: `figma-console-monitor` sibling / `FIGMA_CONSOLE_MONITOR_ROOT` for status **reporting only**
 
 ### 2. Attach an agent
 
-Add this repo (or at least `AGENTS.md` + `playbook/`) to the agent’s context and tell it to follow [`AGENTS.md`](AGENTS.md). No IDE-specific install is required.
+Add this repo (or at least `AGENTS.md` + `playbook/`) to the agent’s context and tell it to follow [`AGENTS.md`](AGENTS.md).
 
-Optional Cursor skill:
+### 3. Classify, then connect
 
-```bash
-npm run skill:install
-```
-
-### 3. Classify, then apply templates
-
-From this kit root, pick a mode for the target:
+From this kit root, pick a mode for the target design system:
 
 ```bash
 # Figma-first / little or no code
 node bin/apply-templates.mjs --mode greenfield --target ../my-ds --profile templates/profiles/figma-only.example.json
 
-# Existing product DS (Carbon-class) — do not restyle components
+# Existing product DS — do not restyle components
 node bin/apply-templates.mjs --mode connect --target ../carbon-or-other --profile templates/profiles/disconnected.example.json
 
 # Some ops already present
@@ -49,15 +57,15 @@ Draft or load `ds.profile.json` at the target root. Enable only applicable lanes
 
 Details: [maturity.md](playbook/reference/maturity.md) · [profile-adapters.md](playbook/reference/profile-adapters.md)
 
-### 4. Run commands (when you mean them)
+### 4. Check health and ship
 
 Quoting these words while explaining is not a command.
 
 | Command | Meaning |
 | --- | --- |
-| **Check!** | Gate: offline checks + live Figma Console. Fix findings. Do not commit. |
+| **Check!** | Gate the design system: offline checks + live Figma Console. Fix findings. Do not commit. |
 | **New!** | Recreate branch `updates-fixes` from the latest default branch; continue there. |
-| **Go!** | Ship the **target design system** (or this kit). Never ship `figma-console-monitor`. |
+| **Go!** | Ship the **target design system**. Never ship `figma-console-monitor`. |
 
 ```text
 Follow design-system-ops AGENTS.md. Connect this existing design system — do not change product components.
@@ -83,37 +91,9 @@ Full gate: [check-gate.md](playbook/reference/check-gate.md) · ship: [ship-comm
 
 ---
 
-## What you get
+## Rules for the design system
 
-| You get | You don’t get |
-| --- | --- |
-| Maturity classification and a profile adapter | A new component library to adopt |
-| Contracts + enabled check lanes | A forced React / Storybook stack |
-| Live Figma Console / Desktop Bridge gates | Pass/fail invented from monitor packs |
-| Soft status sync into Figma Console Monitor | Edits, commits, or releases of the monitor |
-
-**Figma Console Monitor** is a separate observer app. This kit may soft-sync status packs into it; it must never edit, commit, or ship the monitor.
-
-Live Bridge is truth for Figma pass/fail. Packs and System Status snapshots are not.
-
----
-
-## Hard rules
-
-1. Stack-agnostic — follow `ds.profile.json`, not React/Storybook defaults.
-2. Do not invent Figma Agree from monitor packs or System Status snapshots.
+1. Follow `ds.profile.json` — do not invent React/Storybook defaults the system does not use.
+2. Live Figma Console / Desktop Bridge is truth for Figma pass/fail. Do not invent Agree from monitor packs or System Status snapshots.
 3. Do not restyle product components to match another design system.
-4. Figma Console Monitor is **read/report-only**.
-5. Only the target design system (or this kit) ships via **Go!**.
-
----
-
-## Layout
-
-| Path | Role |
-| --- | --- |
-| [`AGENTS.md`](AGENTS.md) | Agent entrypoint |
-| [`playbook/`](playbook/) | Ops playbook + reference |
-| `templates/` | Profiles, contracts schema, check scripts, status stubs |
-| `bin/apply-templates.mjs` | greenfield / connect / fill-gaps onto a target DS |
-| `docs/brand/` | Logo package (not part of the ops loop) |
+4. Figma Console Monitor is **read/report-only** — report status packs when present; never edit or ship that app.

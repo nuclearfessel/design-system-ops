@@ -1,0 +1,14 @@
+---
+description: All code changes start on a branch
+alwaysApply: true
+---
+
+# Work on a branch
+
+Every change starts on a branch. Planning mode does not waive it.
+
+1. `git branch --show-current`
+2. If on the profile `defaultBranch` (`main`/`master`), create/switch to a short feature branch before editing. **New!** uses `updates-fixes`.
+3. Do not commit directly on the default branch.
+
+Leave unrelated uncommitted files unstaged.

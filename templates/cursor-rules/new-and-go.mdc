@@ -1,0 +1,12 @@
+---
+description: New! starts updates-fixes; Go! commits, merges, pushes, cleans branches (defaultBranch from ds.profile.json)
+alwaysApply: true
+---
+
+# New! and Go!
+
+These words are commands. Quoting them while defining or explaining the rule is not a command.
+
+Default integration branch: read `ds.profile.json` `defaultBranch` (fallback `main`).
+
+Follow **ds-ops** skill `reference/ship-commands.md` for New! / Go! steps (branch `updates-fixes`, merge, push, optional release, delete other branches).

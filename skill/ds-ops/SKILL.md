@@ -14,6 +14,8 @@ disable-model-invocation: true
 
 Ops layer for design systems. **Not** a UI framework. Simple DS is one adapter.
 
+Non-Cursor hosts: start from repo root [`AGENTS.md`](../../AGENTS.md) (same playbook; no `skill:install` required).
+
 ## When invoked
 
 1. Read this file, then open needed refs under `reference/` (same skill folder or kit `skill/ds-ops/reference/`).

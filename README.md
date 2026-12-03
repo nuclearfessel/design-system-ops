@@ -105,3 +105,9 @@ Full gate: [check-gate.md](playbook/reference/check-gate.md) · ship: [ship-comm
 2. Desktop Bridge is live Figma evidence for a check — not a forever single source of truth. Do not invent Agree from monitor packs or System Status snapshots. Once contracts are paired (Disconnected / Wired), neither Figma nor code alone wins; Check! judges both against the contract.
 3. Do not restyle product components to match another design system.
 4. Figma Console Monitor is **read/report-only** — report status packs when present; never edit or ship that app.
+
+---
+
+## License
+
+[MIT](LICENSE.md)

@@ -223,7 +223,7 @@ html[data-theme="dark"] .site-brand .brand-lockup--dark {
 
 .theme-toggle:hover,
 .theme-toggle:focus-visible {
-  border-color: var(--wired);
+  /* Border stays put — hover feedback is the icon motion only. */
   color: var(--ink);
   outline: none;
 }

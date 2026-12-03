@@ -2,6 +2,7 @@
   "name": "design-system-ops",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Stack-agnostic design-system ops kit: AGENTS.md + playbook, Check!/New!/Go!, contracts, Figma Console MCP, monitor report-only",
   "type": "module",
   "bin": {

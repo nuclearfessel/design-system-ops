@@ -39,7 +39,19 @@ Canonical load order: [`AGENTS.md`](AGENTS.md) → [`playbook/`](playbook/README
 
 Add this repo (or at least `AGENTS.md` + `playbook/`) to the agent’s context and tell it to follow [`AGENTS.md`](AGENTS.md).
 
-### 3. Classify, then connect
+### 3. Run setup (recommended)
+
+From this kit root, interview (or use a preset) to write `ds.intent.json` + `ds.profile.json`, optionally clone a git URL, and optionally apply templates:
+
+```bash
+npm run setup -- --target ../my-ds-ops
+# non-interactive example:
+node bin/setup-wizard.mjs --target ../my-ds-ops --preset infancy --yes
+```
+
+Details: [setup-wizard.md](playbook/reference/setup-wizard.md).
+
+### 4. Or connect manually
 
 From this kit root, pick a mode for the target design system:
 

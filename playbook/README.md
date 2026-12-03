@@ -8,8 +8,8 @@ Start from the kit root [`AGENTS.md`](../AGENTS.md), then use this folder.
 
 1. Read [`AGENTS.md`](../AGENTS.md), then this file, then only the refs you need under [`reference/`](reference/).
 2. Inventory **Figma Console MCP / Desktop Bridge** first when available; then the target repo.
-3. Load or draft `ds.profile.json` (stack-agnostic adapter).
-4. Classify stage → scaffold/connect → run **enabled** gate lanes only.
+3. Prefer the [setup wizard](reference/setup-wizard.md) (`npm run setup`) to write `ds.intent.json` + `ds.profile.json`; otherwise draft the profile by hand.
+4. Classify stage → scaffold/connect (if needed) → run **enabled** gate lanes only.
 5. Never invent Figma Agree from packs/snapshots. Never rewrite product components to “look like Simple DS.”
 6. **Figma Console Monitor is read/report-only.** Soft-sync status packs when present. Never edit, scaffold into, commit, merge, push, release, or otherwise ship the monitor app (`figma-console-monitor`). Only the target design system ships.
 
@@ -17,12 +17,12 @@ Start from the kit root [`AGENTS.md`](../AGENTS.md), then use this folder.
 
 | Stage | Signal | Action |
 | --- | --- | --- |
-| Infancy | Bridge libraries; no usable code | Ops-first greenfield optional; stub contracts from published masters; Figma-first gate |
-| Partial | Some code + Figma; gaps | `fill-gaps` templates; enabled lanes only |
-| Disconnected | Rich Figma + implementation + docs; weak ops | `connect` overlay; map paths; pair contracts; full enabled gate |
+| Infancy | Bridge libraries; no usable code / no product host | Setup wizard → ops-home; [design-only.md](reference/design-only.md); Figma-first gate |
+| Partial | Some code + Figma; gaps | Setup wizard or `fill-gaps`; enabled lanes only |
+| Disconnected | Figma + code present; parity/ops unpaired or weak | Setup wizard (optional clone); [connect-existing.md](reference/connect-existing.md); never fake Agree |
 | Wired | Profile + contracts + checks + monitor hook | Operate Check! for enabled lanes |
 
-Details: [maturity.md](reference/maturity.md), [connect-existing.md](reference/connect-existing.md), [profile-adapters.md](reference/profile-adapters.md).
+Details: [setup-wizard.md](reference/setup-wizard.md), [maturity.md](reference/maturity.md), [design-only.md](reference/design-only.md), [connect-existing.md](reference/connect-existing.md), [profile-adapters.md](reference/profile-adapters.md).
 
 ## Commands (when the human says them)
 
@@ -37,6 +37,7 @@ Quoting these words while explaining is not a command.
 From the kit root:
 
 ```bash
+node bin/setup-wizard.mjs --target <dsRoot>
 node bin/apply-templates.mjs --mode greenfield|connect|fill-gaps --target <dsRoot> --profile <profile.json>
 ```
 

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Guide — design-system-ops</title>
+    <meta
+      name="description"
+      content="Install and use design-system-ops: attach an agent, classify maturity, connect a design system, Check! health."
+    />
+    <link rel="icon" href="brand/Favicon/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="site.css" />
+    <script src="theme.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="site-header-start">
+          <a class="site-brand" href="./">
+            <img src="brand/SVG/dso-mark-colour-light.svg" alt="" width="28" height="28" />
+            design-system-ops
+          </a>
+          <button type="button" class="theme-toggle" data-theme-toggle>Theme</button>
+        </div>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="./">Home</a>
+          <a href="guide.html" aria-current="page">Guide</a>
+          <a href="cheatsheet.html">Cheat sheet</a>
+          <a href="https://github.com/nuclearfessel/design-system-ops">GitHub</a>
+        </nav>
+      </header>
+
+      <div class="guide-layout">
+        <nav class="guide-toc" aria-label="On this page">
+          <strong>On this page</strong>
+          <ul>
+            <li><a href="#skills">How the skills work</a></li>
+            <li><a href="#prereqs">Prerequisites</a></li>
+            <li><a href="#attach">Attach an agent</a></li>
+            <li><a href="#classify">Classify &amp; connect</a></li>
+            <li><a href="#operate">Check health &amp; ship</a></li>
+            <li><a href="#rules">Rules</a></li>
+            <li><a href="cheatsheet.html">Cheat sheet →</a></li>
+          </ul>
+        </nav>
+
+        <main id="main" class="guide-main">
+          <h1>Install &amp; use</h1>
+          <p class="lede">
+            Get the ops skills onto a target design system. For every prompt and gate step, use the
+            <a href="cheatsheet.html">command cheat sheet</a>.
+          </p>
+
+          <h2 id="skills">How the skills work</h2>
+          <ol class="compact">
+            <li><strong>Plain Markdown, any agent.</strong> <code>AGENTS.md</code> + <code>playbook/</code> in context. Follow <code>AGENTS.md</code>.</li>
+            <li><strong>Profile adapts the system.</strong> <code>ds.profile.json</code> holds paths, Figma keys, lanes — not React/Storybook defaults.</li>
+            <li><strong>Same loop on every stack.</strong> Inventory → classify → profile → scaffold/connect → contracts → <span class="cmd">Check!</span> → <span class="cmd-new">New!</span> / <span class="cmd-go">Go!</span>.</li>
+            <li><strong>Human-gated commands.</strong> Quoting a command while explaining does not run it.</li>
+            <li><strong>Live health truth.</strong> Desktop Bridge for Figma pass/fail. Monitor packs are reports; never ship the monitor.</li>
+          </ol>
+
+          <h2 id="prereqs">1. Prerequisites</h2>
+          <ul class="compact">
+            <li>Node.js <strong>≥ 20</strong></li>
+            <li>This kit next to (or reachable from) the <strong>target</strong> design-system repo</li>
+            <li>
+              For Figma gates:
+              <strong>Figma Desktop</strong> +
+              <a href="https://docs.figma-console-mcp.southleft.com/">Figma Console MCP / Desktop Bridge</a>
+              — not the official Figma plugin MCP
+            </li>
+            <li>
+              Optional: <code>figma-console-monitor</code> sibling /
+              <code>FIGMA_CONSOLE_MONITOR_ROOT</code> for status <strong>reporting only</strong>
+            </li>
+          </ul>
+
+          <h2 id="attach">2. Attach an agent</h2>
+          <p>
+            Add this repo (or at least <code>AGENTS.md</code> + <code>playbook/</code>) to the agent’s context
+            and tell it to follow <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/AGENTS.md"><code>AGENTS.md</code></a>.
+          </p>
+          <div class="prompt">
+            <label>Say</label>
+            <pre>Follow design-system-ops AGENTS.md.</pre>
+          </div>
+
+          <h2 id="classify">3. Classify, then connect</h2>
+          <p>From the kit root, pick a mode for the target. Do not restyle product components.</p>
+          <pre>node bin/apply-templates.mjs --mode greenfield|connect|fill-gaps \
+  --target &lt;dsRoot&gt; --profile &lt;profile.json&gt;</pre>
+          <table>
+            <thead>
+              <tr>
+                <th>Stage</th>
+                <th>Rule of thumb</th>
+                <th>Mode</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Infancy</strong></td>
+                <td>Bridge libraries; little or no code</td>
+                <td><code>greenfield</code></td>
+              </tr>
+              <tr>
+                <td><strong>Partial</strong></td>
+                <td>Some code + Figma; gaps</td>
+                <td><code>fill-gaps</code></td>
+              </tr>
+              <tr>
+                <td><strong>Disconnected</strong></td>
+                <td>Rich product DS; weak ops</td>
+                <td><code>connect</code></td>
+              </tr>
+              <tr>
+                <td><strong>Wired</strong></td>
+                <td>Profile + contracts + checks + monitor hook</td>
+                <td>Operate</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            Draft or load <code>ds.profile.json</code> at the target root. Enable only applicable lanes.
+            Pair contracts; attach <code>figma.nodeId</code> via Console MCP when unambiguous.
+          </p>
+
+          <h2 id="operate">4. Check health and ship</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Command</th>
+                <th>Meaning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="cmd">Check!</span></td>
+                <td>Gate the design system. Fix findings. Do not commit.</td>
+              </tr>
+              <tr>
+                <td><span class="cmd-new">New!</span></td>
+                <td>Recreate branch <code>updates-fixes</code> from latest default branch.</td>
+              </tr>
+              <tr>
+                <td><span class="cmd-go">Go!</span></td>
+                <td>Ship the <strong>target design system</strong>. Never ship the monitor.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            Full command surface:
+            <a href="cheatsheet.html">Cheat sheet</a>.
+          </p>
+
+          <h2 id="rules">Rules for the design system</h2>
+          <ol class="compact">
+            <li>Follow <code>ds.profile.json</code> — do not invent React/Storybook defaults the system does not use.</li>
+            <li>Live Bridge is truth for Figma pass/fail. Do not invent Agree from packs or snapshots.</li>
+            <li>Do not restyle product components to match another design system.</li>
+            <li>Figma Console Monitor is <strong>read/report-only</strong>.</li>
+          </ol>
+
+          <footer class="site-footer">
+            Canonical agent docs:
+            <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/AGENTS.md">AGENTS.md</a>
+            ·
+            <a href="https://github.com/nuclearfessel/design-system-ops/tree/master/playbook">playbook/</a>
+          </footer>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

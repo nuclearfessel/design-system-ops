@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>design-system-ops</title>
+    <meta
+      name="description"
+      content="Stack-agnostic ops skills for design systems: profile, connect, Check!, New!, Go! — with a command cheat sheet."
+    />
+    <meta property="og:title" content="design-system-ops" />
+    <meta
+      property="og:description"
+      content="The ops layer for design systems. Skills, gates, and a command cheat sheet."
+    />
+    <meta
+      property="og:url"
+      content="https://nuclearfessel.github.io/design-system-ops/"
+    />
+    <meta
+      property="og:image"
+      content="https://nuclearfessel.github.io/design-system-ops/brand/Social/dso-social-preview-colour-light.png"
+    />
+    <link rel="icon" href="brand/Favicon/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="site.css" />
+    <script src="theme.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="site-header-start">
+          <a class="site-brand" href="./">
+            <img src="brand/SVG/dso-mark-colour-light.svg" alt="" width="28" height="28" />
+            design-system-ops
+          </a>
+          <button type="button" class="theme-toggle" data-theme-toggle>Theme</button>
+        </div>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="./" aria-current="page">Home</a>
+          <a href="guide.html">Guide</a>
+          <a href="cheatsheet.html">Cheat sheet</a>
+          <a href="https://github.com/nuclearfessel/design-system-ops">GitHub</a>
+        </nav>
+      </header>
+    </div>
+
+    <div class="hero-band">
+      <img
+        src="brand/directions/B-gatehouse.svg"
+        alt="design-system-ops — the ops layer for design systems"
+      />
+    </div>
+
+    <div class="site-shell">
+      <main id="main" class="page">
+        <h1>Ops skills for any design system</h1>
+        <p class="lede">
+          Not a UI kit. Plain-Markdown agent skills that classify maturity, connect Figma and code through
+          <code>ds.profile.json</code>, and gate health with <span class="cmd">Check!</span> —
+          on React, Web Components, Vue, mixed monorepos, or Figma alone.
+        </p>
+        <div class="cta-row">
+          <a class="button button-primary" href="cheatsheet.html">Command cheat sheet</a>
+          <a class="button" href="guide.html">Install &amp; use</a>
+          <a class="button button-check" href="cheatsheet.html#check">Check!</a>
+        </div>
+
+        <h2>How the skills work</h2>
+        <ol class="compact">
+          <li><strong>Plain Markdown, any agent.</strong> Put <code>AGENTS.md</code> + <code>playbook/</code> in context. Tell it to follow <code>AGENTS.md</code>.</li>
+          <li><strong>The profile is the adapter.</strong> Same skills, different <code>ds.profile.json</code> per system.</li>
+          <li><strong>Same loop everywhere.</strong> Inventory → classify → profile → connect → contracts → gate → ship when you say so.</li>
+          <li><strong>Commands are human-gated.</strong> Quoting Check!/New!/Go! is not a command.</li>
+          <li><strong>Health truth is live.</strong> Figma Console / Desktop Bridge for pass/fail. Monitor packs are reports only.</li>
+        </ol>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3><a href="guide.html">Guide</a></h3>
+            <p>Prerequisites, attach an agent, classify maturity, apply templates, operate.</p>
+          </div>
+          <div class="card">
+            <h3><a href="cheatsheet.html">Cheat sheet</a></h3>
+            <p>Every human command, CLI, Check! lane, and copy-paste prompt — one page.</p>
+          </div>
+          <div class="card">
+            <h3><a href="https://docs.figma-console-mcp.southleft.com/">Console MCP</a></h3>
+            <p>Companion Desktop Bridge for live Figma gates. Not the official Figma plugin MCP.</p>
+          </div>
+        </div>
+
+        <h2>Maturity</h2>
+        <div class="stages" aria-label="Maturity stages">
+          <div class="stage s1"><small>01</small>Infancy</div>
+          <div class="stage s2"><small>02</small>Partial</div>
+          <div class="stage s3"><small>03</small>Disconnected</div>
+          <div class="stage s4"><small>04</small>Wired</div>
+        </div>
+
+        <footer class="site-footer">
+          <a href="https://github.com/nuclearfessel/design-system-ops">Source</a>
+          · report-only to
+          <a href="https://nuclearfessel.github.io/figma-console-monitor/">Figma Console Monitor</a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

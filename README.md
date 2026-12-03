@@ -2,6 +2,8 @@
   <img src="docs/brand/directions/B-gatehouse.svg" alt="design-system-ops — the ops layer for design systems" width="100%">
 </p>
 
+**Docs:** [Guide](https://nuclearfessel.github.io/design-system-ops/guide.html) · [Command cheat sheet](https://nuclearfessel.github.io/design-system-ops/cheatsheet.html) · [Site](https://nuclearfessel.github.io/design-system-ops/)
+
 ---
 
 ## How the skills work

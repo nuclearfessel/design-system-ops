@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Command cheat sheet — design-system-ops</title>
+    <meta
+      name="description"
+      content="Comprehensive cheat sheet for design-system-ops skills: Check!, New!, Go!, CLIs, Check! lanes, and copy-paste prompts."
+    />
+    <link rel="icon" href="brand/Favicon/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="site.css" />
+    <script src="theme.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="site-header-start">
+          <a class="site-brand" href="./">
+            <img src="brand/SVG/dso-mark-colour-light.svg" alt="" width="28" height="28" />
+            design-system-ops
+          </a>
+          <button type="button" class="theme-toggle" data-theme-toggle>Theme</button>
+        </div>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="./">Home</a>
+          <a href="guide.html">Guide</a>
+          <a href="cheatsheet.html" aria-current="page">Cheat sheet</a>
+          <a href="https://github.com/nuclearfessel/design-system-ops">GitHub</a>
+        </nav>
+      </header>
+
+      <div class="guide-layout">
+        <nav class="guide-toc" aria-label="Cheat sheet sections">
+          <strong>Cheat sheet</strong>
+          <ul>
+            <li><a href="#legend">Legend</a></li>
+            <li><a href="#human">Human commands</a></li>
+            <li><a href="#check">Check!</a></li>
+            <li><a href="#new">New!</a></li>
+            <li><a href="#go">Go!</a></li>
+            <li><a href="#attach">Attach / load</a></li>
+            <li><a href="#inventory">Inventory</a></li>
+            <li><a href="#maturity">Maturity</a></li>
+            <li><a href="#cli">apply-templates</a></li>
+            <li><a href="#profile">Profile</a></li>
+            <li><a href="#contracts">Contracts</a></li>
+            <li><a href="#connect">Connect existing</a></li>
+            <li><a href="#monitor">Monitor report</a></li>
+            <li><a href="#prompts">Prompt library</a></li>
+            <li><a href="#rules">Hard rules</a></li>
+          </ul>
+        </nav>
+
+        <main id="main" class="guide-main">
+          <h1>Command cheat sheet</h1>
+          <p class="lede">
+            Everything you say to the agent, plus the CLIs and Check! lanes the skills run.
+            Same surface on every stack — the profile adapts the target design system.
+          </p>
+          <p class="note">
+            Quoting a command while explaining is <strong>not</strong> a command. Say it only when you mean it.
+          </p>
+
+          <h2 id="legend">Legend</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Mark</th>
+                <th>Meaning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="cmd">Check!</span></td>
+                <td>Human gate command — health / drift burn</td>
+              </tr>
+              <tr>
+                <td><span class="cmd-new">New!</span> / <span class="cmd-go">Go!</span></td>
+                <td>Human ship commands — branch / merge / push target DS</td>
+              </tr>
+              <tr>
+                <td><code>pre</code> block</td>
+                <td>Copy-paste to the agent or shell</td>
+              </tr>
+              <tr>
+                <td>Target root</td>
+                <td>The design-system repo you are operating — not this kit, unless the kit itself is the task</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2 id="human">Human commands</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Say</th>
+                <th>What the skills do</th>
+                <th>Do not</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="cmd">Check!</span></td>
+                <td>Run enabled offline lanes + live Figma Console gate; fix findings; write status; soft-report to monitor</td>
+                <td>Commit during Check!</td>
+              </tr>
+              <tr>
+                <td><span class="cmd-new">New!</span></td>
+                <td>Fetch default branch; recreate local <code>updates-fixes</code>; continue there</td>
+                <td>Discard uncommitted work; treat as monitor ship</td>
+              </tr>
+              <tr>
+                <td><span class="cmd-go">Go!</span></td>
+                <td>Commit (no secrets / <code>.tmp/</code>), merge to default, push target DS; report SHAs</td>
+                <td>Ship <code>figma-console-monitor</code>; force-push default</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="prompt prompt-check">
+            <label>Combined</label>
+            <pre>Check! then Go!</pre>
+          </div>
+          <p class="note">If both: Check! first. Stop ship on gate failure unless you ordered otherwise.</p>
+
+          <h2 id="check">Check!</h2>
+          <p>
+            Full text:
+            <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/check-gate.md">playbook/reference/check-gate.md</a>.
+          </p>
+
+          <h3>Always</h3>
+          <ol class="compact">
+            <li>Use <strong>Figma Console MCP</strong> (<code>user-figma-console</code>) — never official Figma MCP for these gates.</li>
+            <li><strong>Live Bridge only</strong> — reconnect, diagnose, list open files; <code>refreshCache: true</code> before Foundations audit.</li>
+            <li>Enable toolsets as needed: inspect, components, parity, docs, extraction, variables, assets (+ debug).</li>
+            <li>Fix findings you can (critical / warning / info). Defer only with a blocker.</li>
+            <li>Write <code>.tmp/figma-system-status.json</code>; refresh system-status when enabled; <strong>report</strong> to monitor if present (soft-skip if absent).</li>
+          </ol>
+
+          <h3>A. Offline lanes (enabled only)</h3>
+          <p>From <strong>target DS root</strong> (often <code>npm run check</code>):</p>
+          <pre>contracts → lint-tokens → docs → storybook-links → interactions → consumer → system-status</pre>
+          <p>Skip disabled lanes with an explicit <code>Not checked</code> note.</p>
+
+          <h3>B. Figma Console MCP</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>What</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>B0</strong></td>
+                <td>Reconnect, versions, toolsets, catalog refresh. Foundations + Components when profile lists them.</td>
+              </tr>
+              <tr>
+                <td><strong>Infancy subset</strong></td>
+                <td>B0 + Foundations audit/report (<code>forceRefresh</code>) + library inventory + lint known page node ids. Code adherence / consumer / interactions: Not checked.</td>
+              </tr>
+              <tr>
+                <td><strong>B1</strong></td>
+                <td>Lint WCAG + design-system + layout on contract nodes + composition pages from profile.</td>
+              </tr>
+              <tr>
+                <td><strong>B2</strong></td>
+                <td>Foundations token architecture (tokens-only false positives allowed as sole Foundations deferrals).</td>
+              </tr>
+              <tr>
+                <td><strong>B3</strong></td>
+                <td>Design↔code adherence via adapters; audit <strong>consumer</strong> dirs only — never library sources as “reimplements”.</td>
+              </tr>
+              <tr>
+                <td><strong>B4</strong></td>
+                <td>Composition adherence on <strong>instance</strong> galleries only (never pattern master page roots).</td>
+              </tr>
+              <tr>
+                <td><strong>B5</strong></td>
+                <td>Docs controls sanity when applicable.</td>
+              </tr>
+              <tr>
+                <td><strong>B6</strong></td>
+                <td>No layout shift across variants/states when UI exists.</td>
+              </tr>
+              <tr>
+                <td><strong>Parity</strong></td>
+                <td>Fail on published <code>figmaOnly</code> masters that are not composition-allowlisted and not <code>_</code>/<code>.</code> prefixed.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>C. Status + burn</h3>
+          <ul class="compact">
+            <li>Record live outcomes; run <code>check:system-status</code> when enabled.</li>
+            <li>Report packs into Figma Console Monitor when present — never edit or ship the monitor.</li>
+            <li>Burn report: every finding fixed, deferred+blocker, or still open.</li>
+          </ul>
+          <div class="prompt prompt-check">
+            <label>Say</label>
+            <pre>Check!</pre>
+          </div>
+
+          <h2 id="new">New!</h2>
+          <ol class="compact">
+            <li>Fetch / update default branch (<code>defaultBranch</code> from profile).</li>
+            <li>Recreate local branch <code>updates-fixes</code> from it (stop if that would discard uncommitted work).</li>
+            <li>Confirm branch, then continue the request.</li>
+            <li>Leave unrelated dirty files unstaged.</li>
+          </ol>
+          <p class="note">If already on default before edits and you did not say New!, create a short feature branch first — do not commit on default.</p>
+          <div class="prompt">
+            <label>Say</label>
+            <pre>New!</pre>
+          </div>
+          <div class="prompt">
+            <label>With work</label>
+            <pre>New! then wire contracts for Button and Input.</pre>
+          </div>
+
+          <h2 id="go">Go!</h2>
+          <ol class="compact">
+            <li>On feature branch: build published packages if this session changed them; commit with status/diff/log protocol; no secrets, no <code>.tmp/</code>, no empty commit.</li>
+            <li>Merge into default branch (PR or local merge); do not force-push default.</li>
+            <li>Push default branch.</li>
+            <li>Release/tag only when consumer package impact (or you asked).</li>
+            <li>Delete other local/remote branches except default (+ tags) <strong>in the target repo only</strong>.</li>
+            <li>Report SHAs, push, release status, deleted branches.</li>
+          </ol>
+          <div class="prompt">
+            <label>Say</label>
+            <pre>Go!</pre>
+          </div>
+
+          <h2 id="attach">Attach / load order</h2>
+          <ol class="compact">
+            <li><code>AGENTS.md</code></li>
+            <li><code>playbook/README.md</code></li>
+            <li>Refs under <code>playbook/reference/</code> as needed</li>
+            <li>Work in the <strong>target DS root</strong>; keep this kit for <code>bin/apply-templates.mjs</code></li>
+          </ol>
+          <div class="prompt">
+            <label>Say</label>
+            <pre>Follow design-system-ops AGENTS.md.</pre>
+          </div>
+
+          <h2 id="inventory">Inventory</h2>
+          <p>Bridge first when available; then the target repo.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Figma (Bridge)</th>
+                <th>Repo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <ul class="compact">
+                    <li>Desktop Bridge connected</li>
+                    <li>Foundations-like file (variables)</li>
+                    <li>Components-like file (sets / library)</li>
+                    <li>Optional composition pages</li>
+                  </ul>
+                </td>
+                <td>
+                  <ul class="compact">
+                    <li>Package manager / workspaces</li>
+                    <li>Public exports (any stack)</li>
+                    <li>Token artifacts</li>
+                    <li>Docs host (or none)</li>
+                    <li><code>ds.profile.json</code>, contracts, <code>check*</code></li>
+                    <li>Monitor sibling / env</li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="prompt">
+            <label>Say</label>
+            <pre>Inventory Bridge and the target repo. Do not invent Figma Agree from packs.</pre>
+          </div>
+
+          <h2 id="maturity">Maturity → mode</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Stage</th>
+                <th>Rule of thumb</th>
+                <th>Mode</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Infancy</td>
+                <td>Bridge yes; no usable implementation root</td>
+                <td><code>greenfield</code></td>
+              </tr>
+              <tr>
+                <td>Partial</td>
+                <td>Some implementation + Figma; gaps</td>
+                <td><code>fill-gaps</code></td>
+              </tr>
+              <tr>
+                <td>Disconnected</td>
+                <td>Looks complete; ops connectivity weak</td>
+                <td><code>connect</code></td>
+              </tr>
+              <tr>
+                <td>Wired</td>
+                <td>Profile + contracts + checks + live gate + monitor hook</td>
+                <td>Operate</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="prompt">
+            <label>Say</label>
+            <pre>Classify maturity and draft ds.profile.json.</pre>
+          </div>
+
+          <h2 id="cli">apply-templates CLI</h2>
+          <p>From the <strong>kit</strong> root:</p>
+          <pre>node bin/apply-templates.mjs \
+  --mode greenfield|connect|fill-gaps \
+  --target &lt;dsRoot&gt; \
+  --profile &lt;profile.json&gt;</pre>
+          <table>
+            <thead>
+              <tr>
+                <th>Mode</th>
+                <th>When</th>
+                <th>Example profile</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>greenfield</code></td>
+                <td>Figma-first / little or no code</td>
+                <td><code>templates/profiles/figma-only.example.json</code></td>
+              </tr>
+              <tr>
+                <td><code>connect</code></td>
+                <td>Existing product DS (Carbon-class)</td>
+                <td><code>templates/profiles/disconnected.example.json</code></td>
+              </tr>
+              <tr>
+                <td><code>fill-gaps</code></td>
+                <td>Some ops already present</td>
+                <td><code>templates/profiles/simple-ds.example.json</code></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2 id="profile">Profile (<code>ds.profile.json</code>)</h2>
+          <p>The only place stack-specific paths and capabilities live. Enable lanes only when required paths exist; otherwise <code>Not checked</code>.</p>
+          <pre>{
+  "name": "my-ds",
+  "maturity": "infancy|partial|disconnected|wired",
+  "stack": "figma-only|react|web-components|vue|svelte|mixed|unknown",
+  "defaultBranch": "main",
+  "figma": { "foundationsFileKey": "", "componentsFileKey": "" },
+  "paths": { "contractsDir": "src/contracts", "componentsDirs": [], "tokensGlobs": [] },
+  "lanes": {
+    "contracts": true,
+    "lintTokens": true,
+    "docs": false,
+    "storybookLinks": false,
+    "interactions": false,
+    "consumer": false,
+    "systemStatus": true,
+    "figmaConsole": true,
+    "monitor": true
+  }
+}</pre>
+          <div class="prompt">
+            <label>Say</label>
+            <pre>Draft ds.profile.json for this repo. Enable only applicable lanes. Do not assume React or Storybook.</pre>
+          </div>
+
+          <h2 id="contracts">Contracts</h2>
+          <ul class="compact">
+            <li>Live under <code>paths.contractsDir</code>.</li>
+            <li>Pair each public component identity; attach <code>figma.nodeId</code> via Console MCP when unambiguous.</li>
+            <li>Composition allowlist prefixes come from the profile.</li>
+            <li>Names starting with <code>_</code> or <code>.</code> are unpublished / untracked.</li>
+          </ul>
+          <div class="prompt">
+            <label>Say</label>
+            <pre>Wire contracts for Button and Input. Attach figma.nodeId when unambiguous.</pre>
+          </div>
+
+          <h2 id="connect">Connect existing</h2>
+          <p><strong>Do:</strong> map trees into profile → <code>--mode connect</code> → pair contracts → wire check scripts → Check! enabled lanes.</p>
+          <p><strong>Do not:</strong> restyle product components, force React/Storybook/CSS vars, overwrite product sources, fake Agree, edit or ship the monitor.</p>
+          <div class="prompt">
+            <label>Say</label>
+            <pre>Follow design-system-ops AGENTS.md. Connect this existing design system — do not change product components.</pre>
+          </div>
+
+          <h2 id="monitor">Monitor report-only</h2>
+          <ul class="compact">
+            <li>Allowed: sync status pack into monitor when present.</li>
+            <li>Forbidden: edit monitor source, commit/merge/push/release monitor, New!/Go! the monitor, “fix” monitor UI as part of DS ops.</li>
+            <li>Resolve root: <code>FIGMA_CONSOLE_MONITOR_ROOT</code> or sibling <code>figma-console-monitor</code>.</li>
+            <li>If absent: soft-skip. Never claim “monitor updated.”</li>
+          </ul>
+
+          <h2 id="prompts">Prompt library</h2>
+
+          <h3>Session start</h3>
+          <div class="prompt">
+            <pre>Follow design-system-ops AGENTS.md.</pre>
+          </div>
+          <div class="prompt">
+            <pre>Follow design-system-ops AGENTS.md. Inventory Bridge first, then this repo.</pre>
+          </div>
+
+          <h3>Classify / profile</h3>
+          <div class="prompt">
+            <pre>Classify maturity and draft ds.profile.json.</pre>
+          </div>
+          <div class="prompt">
+            <pre>Enable only applicable check lanes for this stack. Skip Storybook if we have none.</pre>
+          </div>
+
+          <h3>Scaffold / connect</h3>
+          <div class="prompt">
+            <pre>Apply greenfield templates for this Figma-only library.</pre>
+          </div>
+          <div class="prompt">
+            <pre>Connect this existing design system — do not change product components.</pre>
+          </div>
+          <div class="prompt">
+            <pre>Fill gaps only. Do not overwrite product sources or docs stories.</pre>
+          </div>
+
+          <h3>Contracts / Figma</h3>
+          <div class="prompt">
+            <pre>Pair contracts for all public exports. Attach figma.nodeId when unambiguous.</pre>
+          </div>
+          <div class="prompt">
+            <pre>Treat _ and . prefixed Figma components as unpublished.</pre>
+          </div>
+          <div class="prompt">
+            <pre>Reconnect Desktop Bridge, refresh variable cache, list open files.</pre>
+          </div>
+
+          <h3>Gates / ship</h3>
+          <div class="prompt prompt-check">
+            <pre>Check!</pre>
+          </div>
+          <div class="prompt prompt-check">
+            <pre>Check! Burn every finding you can. Defer only with blockers.</pre>
+          </div>
+          <div class="prompt">
+            <pre>New!</pre>
+          </div>
+          <div class="prompt">
+            <pre>New! then wire contracts for Button and Input.</pre>
+          </div>
+          <div class="prompt">
+            <pre>Go!</pre>
+          </div>
+          <div class="prompt prompt-check">
+            <pre>Check! then Go!</pre>
+          </div>
+
+          <h2 id="rules">Hard rules</h2>
+          <ol class="compact">
+            <li>Stack-agnostic — follow <code>ds.profile.json</code>, not React/Storybook defaults.</li>
+            <li>Do not invent Figma Agree from monitor packs or System Status snapshots.</li>
+            <li>Do not restyle product components to match another design system.</li>
+            <li>Figma Console Monitor is read/report-only.</li>
+            <li>Only the target design system (or this kit when that is the task) ships via <span class="cmd-go">Go!</span>.</li>
+          </ol>
+
+          <footer class="site-footer">
+            Source of truth:
+            <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/AGENTS.md">AGENTS.md</a>
+            ·
+            <a href="https://github.com/nuclearfessel/design-system-ops/tree/master/playbook/reference">playbook/reference</a>
+          </footer>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

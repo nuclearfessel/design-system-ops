@@ -501,24 +501,62 @@ p {
   border: 1px solid var(--rule);
   background: var(--panel);
   padding: 16px;
+  color: var(--ink);
 }
 
 .card h2,
 .card h3 {
-  margin-top: 0;
+  margin: 0 0 8px;
   padding-top: 0;
   border: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  line-height: 1.35;
 }
 
 .card p {
   margin: 0;
+  max-width: none;
   color: var(--mute);
 }
 
-.card a {
+.card > a,
+.card h2 > a,
+.card h3 > a {
+  color: var(--link);
   font-weight: 800;
   text-decoration: none;
   border-bottom: 1px solid var(--wired);
+}
+
+.card > a:hover,
+.card h2 > a:hover,
+.card h3 > a:hover {
+  text-decoration: none;
+  border-bottom-width: 2px;
+}
+
+.card p a {
+  color: var(--link);
+  font-weight: inherit;
+  border-bottom: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.card-kicker {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.companions.grid-3 .card .card-kicker + h3 {
+  margin-top: 0;
 }
 
 /* Side nav — match Figma Console Monitor Guide:

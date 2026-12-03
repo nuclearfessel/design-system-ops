@@ -127,8 +127,10 @@
             Mentioning Check!, New!, or Go! in conversation isn’t a command. The agent only runs them when you mean it.
           </li>
           <li>
-            <strong>Live Figma is the source of truth.</strong>
-            Pass/fail comes from Desktop Bridge right now — not from an old Monitor pack or snapshot.
+            <strong>Health truth depends on maturity.</strong>
+            Never trust Monitor packs or snapshots. Early on, live Figma (Desktop Bridge) is what exists.
+            Once contracts are paired (Disconnected / Wired), neither Figma nor code alone wins —
+            <span class="cmd">Check!</span> judges both against the contract.
           </li>
         </ol>
 
@@ -149,32 +151,38 @@
 
         <h2 id="companions">How it fits with Console MCP &amp; Monitor</h2>
         <p class="lede">
-          Three pieces, three jobs. This kit is the <em>playbook</em> the agent follows.
-          <a href="https://docs.figma-console-mcp.southleft.com/">Figma Console MCP</a> (with Desktop Bridge in Figma)
-          is the <em>live pipe</em> into open Figma files. Optional
-          <a href="https://nuclearfessel.github.io/figma-console-monitor/">Figma Console Monitor</a>
-          is a <em>dashboard</em> that can show status after a Check! — it doesn’t decide pass/fail.
+          Three pieces, three jobs. Monitor packs are never pass/fail. Bridge samples live Figma;
+          contracts decide agreement once both sides exist.
         </p>
-        <ul class="compact">
-          <li>
-            <strong>Figma Console MCP / Desktop Bridge</strong> —
-            Required when you want Figma gates. The agent reconnects, lists open files, refreshes variables,
-            and audits against the real library. Use this MCP — not the official Figma plugin MCP —
-            for those checks. Docs:
-            <a href="https://docs.figma-console-mcp.southleft.com/">figma-console-mcp</a>.
-          </li>
-          <li>
-            <strong>Figma Console Monitor</strong> —
-            Optional. After <span class="cmd">Check!</span>, this kit may report a status pack so the
-            desktop/phone board matches what just ran. If the Monitor isn’t around, we soft-skip —
-            offline checks can still pass. We never edit or ship the Monitor from here.
-          </li>
-          <li>
-            <strong>design-system-ops</strong> —
-            Owns the loop: profile, contracts, Check!, New!, Go! on <em>your</em> design system.
-            It asks MCP for live Figma truth, and may nudge the Monitor with a report afterward.
-          </li>
-        </ul>
+        <div class="grid-3 companions">
+          <div class="card">
+            <p class="card-kicker">Playbook</p>
+            <h3>design-system-ops</h3>
+            <p>
+              Owns the loop: profile, contracts, <span class="cmd">Check!</span>,
+              <span class="cmd-new">New!</span>, <span class="cmd-go">Go!</span> on
+              <em>your</em> design system. Uses MCP to read live Figma, compares against contracts
+              when paired, and may nudge the Monitor with a report afterward.
+            </p>
+          </div>
+          <div class="card">
+            <p class="card-kicker">Live pipe</p>
+            <h3><a href="https://docs.figma-console-mcp.southleft.com/">Console MCP</a></h3>
+            <p>
+              Required for Figma gates. Desktop Bridge reconnects, lists open files, refreshes
+              variables, and audits the real library — not the official Figma plugin MCP.
+            </p>
+          </div>
+          <div class="card">
+            <p class="card-kicker">Dashboard</p>
+            <h3><a href="https://nuclearfessel.github.io/figma-console-monitor/">Monitor</a></h3>
+            <p>
+              Optional. After <span class="cmd">Check!</span>, this kit may report a status pack
+              so the board matches what just ran. Soft-skip if it’s absent. We never edit or ship it
+              from here.
+            </p>
+          </div>
+        </div>
         <p class="note">
           More detail in the <a href="guide.html#companions">Guide</a>
           and <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/monitor.md">monitor.md</a>.
@@ -184,29 +192,29 @@
         <p class="lede">
           Before scaffolding anything, the agent asks: where is this system today?
           That answer chooses how we connect (start fresh, fill gaps, or wire an existing product DS)
-          and which health checks actually make sense. You move forward as real code, contracts, and
-          live Figma checks show up — not by making the UI look like someone else’s kit.
+          and what “truth” means for health. Early stages lean on live Figma; once both sides are
+          paired, contracts are the shared definition — Check! looks for agreement, not a single winner.
         </p>
         <div class="stages" aria-label="Maturity stages">
           <div class="stage s1">
             <small>01</small>
             <strong>Infancy</strong>
-            <span>Mostly Figma so far, little or no code. We start with ops first.</span>
+            <span>Mostly Figma so far, little or no code. Live Figma is the practical authority.</span>
           </div>
           <div class="stage s2">
             <small>02</small>
             <strong>Partial</strong>
-            <span>Some code and Figma, with holes. We fill what’s missing and leave the rest alone.</span>
+            <span>Some code and Figma, with holes. Fill gaps; start pairing what you can.</span>
           </div>
           <div class="stage s3">
             <small>03</small>
             <strong>Disconnected</strong>
-            <span>A real product system that’s hard for agents to run. We connect paths — we don’t restyle it.</span>
+            <span>Both sides exist. Contracts define the pair — neither Figma nor code alone wins.</span>
           </div>
           <div class="stage s4">
             <small>04</small>
             <strong>Wired</strong>
-            <span>Profile, contracts, and checks are in place. You’re ready to Check! and ship on purpose.</span>
+            <span>Profile, contracts, and checks in place. Check! judges agreement against the schema.</span>
           </div>
         </div>
         <p class="note">

@@ -102,6 +102,6 @@ Full gate: [check-gate.md](playbook/reference/check-gate.md) · ship: [ship-comm
 ## Rules for the design system
 
 1. Follow `ds.profile.json` — do not invent React/Storybook defaults the system does not use.
-2. Live Figma Console / Desktop Bridge is truth for Figma pass/fail. Do not invent Agree from monitor packs or System Status snapshots.
+2. Desktop Bridge is live Figma evidence for a check — not a forever single source of truth. Do not invent Agree from monitor packs or System Status snapshots. Once contracts are paired (Disconnected / Wired), neither Figma nor code alone wins; Check! judges both against the contract.
 3. Do not restyle product components to match another design system.
 4. Figma Console Monitor is **read/report-only** — report status packs when present; never edit or ship that app.

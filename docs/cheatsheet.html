@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="site.css" />
     <script src="theme.js"></script>
   </head>
-  <body>
+  <body class="guide-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="site-shell">
       <header class="site-header">
@@ -32,26 +32,62 @@
       </header>
 
       <div class="guide-layout">
-        <nav class="guide-toc" aria-label="Cheat sheet sections">
-          <strong>Cheat sheet</strong>
-          <ul>
-            <li><a href="#legend">Legend</a></li>
-            <li><a href="#human">Human commands</a></li>
-            <li><a href="#check">Check!</a></li>
-            <li><a href="#new">New!</a></li>
-            <li><a href="#go">Go!</a></li>
-            <li><a href="#attach">Attach / load</a></li>
-            <li><a href="#inventory">Inventory</a></li>
-            <li><a href="#maturity">Maturity</a></li>
-            <li><a href="#cli">apply-templates</a></li>
-            <li><a href="#profile">Profile</a></li>
-            <li><a href="#contracts">Contracts</a></li>
-            <li><a href="#connect">Connect existing</a></li>
-            <li><a href="#monitor">Monitor report</a></li>
-            <li><a href="#prompts">Prompt library</a></li>
-            <li><a href="#rules">Hard rules</a></li>
-          </ul>
-        </nav>
+        <details class="toc-panel" open>
+          <summary class="toc-panel-summary">On this page</summary>
+          <nav class="guide-toc" aria-label="Cheat sheet sections">
+            <ul>
+              <li><a href="#legend">Legend</a></li>
+              <li><a href="#human">Human commands</a></li>
+              <li>
+                <details class="guide-toc-acc">
+                  <summary><a href="#check">Check!</a></summary>
+                  <ul>
+                    <li><a href="#check-always">Always</a></li>
+                    <li><a href="#check-offline">Offline lanes</a></li>
+                    <li><a href="#check-figma">Figma Console MCP</a></li>
+                    <li><a href="#check-burn">Status + burn</a></li>
+                  </ul>
+                </details>
+              </li>
+              <li><a href="#new">New!</a></li>
+              <li><a href="#go">Go!</a></li>
+              <li>
+                <details class="guide-toc-acc">
+                  <summary><a href="#attach">Attach / load</a></summary>
+                  <ul>
+                    <li><a href="#inventory">Inventory</a></li>
+                    <li><a href="#maturity">Maturity</a></li>
+                  </ul>
+                </details>
+              </li>
+              <li>
+                <details class="guide-toc-acc">
+                  <summary><a href="#cli">Scaffold &amp; profile</a></summary>
+                  <ul>
+                    <li><a href="#cli">apply-templates</a></li>
+                    <li><a href="#profile">Profile</a></li>
+                    <li><a href="#contracts">Contracts</a></li>
+                    <li><a href="#connect">Connect existing</a></li>
+                    <li><a href="#monitor">Monitor report</a></li>
+                  </ul>
+                </details>
+              </li>
+              <li>
+                <details class="guide-toc-acc">
+                  <summary><a href="#prompts">Prompt library</a></summary>
+                  <ul>
+                    <li><a href="#prompts-session">Session start</a></li>
+                    <li><a href="#prompts-classify">Classify / profile</a></li>
+                    <li><a href="#prompts-scaffold">Scaffold / connect</a></li>
+                    <li><a href="#prompts-contracts">Contracts / Figma</a></li>
+                    <li><a href="#prompts-gates">Gates / ship</a></li>
+                  </ul>
+                </details>
+              </li>
+              <li><a href="#rules">Hard rules</a></li>
+            </ul>
+          </nav>
+        </details>
 
         <main id="main" class="guide-main">
           <h1>Command cheat sheet</h1>
@@ -130,7 +166,7 @@
             <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/check-gate.md">playbook/reference/check-gate.md</a>.
           </p>
 
-          <h3>Always</h3>
+          <h3 id="check-always">Always</h3>
           <ol class="compact">
             <li>Use <strong>Figma Console MCP</strong> (<code>user-figma-console</code>) — never official Figma MCP for these gates.</li>
             <li><strong>Live Bridge only</strong> — reconnect, diagnose, list open files; <code>refreshCache: true</code> before Foundations audit.</li>
@@ -139,12 +175,12 @@
             <li>Write <code>.tmp/figma-system-status.json</code>; refresh system-status when enabled; <strong>report</strong> to monitor if present (soft-skip if absent).</li>
           </ol>
 
-          <h3>A. Offline lanes (enabled only)</h3>
+          <h3 id="check-offline">A. Offline lanes (enabled only)</h3>
           <p>From <strong>target DS root</strong> (often <code>npm run check</code>):</p>
           <pre>contracts → lint-tokens → docs → storybook-links → interactions → consumer → system-status</pre>
           <p>Skip disabled lanes with an explicit <code>Not checked</code> note.</p>
 
-          <h3>B. Figma Console MCP</h3>
+          <h3 id="check-figma">B. Figma Console MCP</h3>
           <table>
             <thead>
               <tr>
@@ -192,7 +228,7 @@
             </tbody>
           </table>
 
-          <h3>C. Status + burn</h3>
+          <h3 id="check-burn">C. Status + burn</h3>
           <ul class="compact">
             <li>Record live outcomes; run <code>check:system-status</code> when enabled.</li>
             <li>Report packs into Figma Console Monitor when present — never edit or ship the monitor.</li>
@@ -409,7 +445,7 @@
 
           <h2 id="prompts">Prompt library</h2>
 
-          <h3>Session start</h3>
+          <h3 id="prompts-session">Session start</h3>
           <div class="prompt">
             <pre>Follow design-system-ops AGENTS.md.</pre>
           </div>
@@ -417,7 +453,7 @@
             <pre>Follow design-system-ops AGENTS.md. Inventory Bridge first, then this repo.</pre>
           </div>
 
-          <h3>Classify / profile</h3>
+          <h3 id="prompts-classify">Classify / profile</h3>
           <div class="prompt">
             <pre>Classify maturity and draft ds.profile.json.</pre>
           </div>
@@ -425,7 +461,7 @@
             <pre>Enable only applicable check lanes for this stack. Skip Storybook if we have none.</pre>
           </div>
 
-          <h3>Scaffold / connect</h3>
+          <h3 id="prompts-scaffold">Scaffold / connect</h3>
           <div class="prompt">
             <pre>Apply greenfield templates for this Figma-only library.</pre>
           </div>
@@ -436,7 +472,7 @@
             <pre>Fill gaps only. Do not overwrite product sources or docs stories.</pre>
           </div>
 
-          <h3>Contracts / Figma</h3>
+          <h3 id="prompts-contracts">Contracts / Figma</h3>
           <div class="prompt">
             <pre>Pair contracts for all public exports. Attach figma.nodeId when unambiguous.</pre>
           </div>
@@ -447,7 +483,7 @@
             <pre>Reconnect Desktop Bridge, refresh variable cache, list open files.</pre>
           </div>
 
-          <h3>Gates / ship</h3>
+          <h3 id="prompts-gates">Gates / ship</h3>
           <div class="prompt prompt-check">
             <pre>Check!</pre>
           </div>
@@ -485,5 +521,9 @@
         </main>
       </div>
     </div>
+
+    <script src="guide-toc.js" defer></script>
+    <script src="toc-active.js" defer></script>
+    <script src="toc-panel.js" defer></script>
   </body>
 </html>

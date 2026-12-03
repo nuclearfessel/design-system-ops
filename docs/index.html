@@ -6,12 +6,12 @@
     <title>design-system-ops</title>
     <meta
       name="description"
-      content="The ops layer for design systems: plain-Markdown agent skills that classify maturity, connect Figma and code, Check! health, and ship when you say so."
+      content="Not a UI kit — a friendly ops kit so an AI agent can run your design system the same way every time, on any stack."
     />
     <meta property="og:title" content="design-system-ops" />
     <meta
       property="og:description"
-      content="Not a UI kit. An ops layer — profile, contracts, Check!, New!, Go! — that works with any stack or Figma alone."
+      content="Instructions you give an agent to operate your design system: profile, health checks, and ship — when you say so."
     />
     <meta
       property="og:url"
@@ -88,17 +88,19 @@
       <main id="main" class="page">
         <h1>Ops skills for any design system</h1>
         <p class="lede">
-          Not a UI kit. <strong>design-system-ops</strong> is the ops layer you put beside a design system so an
-          agent can run it the same way every time — inventory, maturity, profile, contracts, health, and ship —
-          without rewriting product components or assuming React, Storybook, or any one stack.
+          This isn’t a component library. It’s a small kit of instructions you give an AI agent so it can
+          <em>operate</em> your design system the same way every time — look around, figure out how mature
+          things are, connect Figma and code, check health, and ship — without rebuilding your UI or
+          assuming you’re on React, Storybook, or any particular stack.
         </p>
         <p class="lede">
-          You attach plain Markdown (<code>AGENTS.md</code> + <code>playbook/</code>) to any agent. A
-          <code>ds.profile.json</code> on the <em>target</em> system adapts paths, Figma keys, and check lanes.
-          You gate the work: <span class="cmd">Check!</span> burns drift,
-          <span class="cmd-new">New!</span> starts a clean <code>updates-fixes</code> branch,
-          <span class="cmd-go">Go!</span> ships the target (never the monitor).
-          Figma pass/fail comes from live Desktop Bridge; Monitor packs are reports only.
+          Drop <code>AGENTS.md</code> and the <code>playbook/</code> into the agent’s context and tell it to
+          follow along. A short <code>ds.profile.json</code> on <em>your</em> system tells it where things live
+          (folders, Figma files, which checks matter). You’re still in charge of the big verbs:
+          say <span class="cmd">Check!</span> when you want a health pass,
+          <span class="cmd-new">New!</span> when you want a fresh work branch,
+          <span class="cmd-go">Go!</span> when you’re ready to ship.
+          Figma answers come from a live Desktop Bridge session; anything sitting in the Monitor is just a report.
         </p>
         <div class="cta-row">
           <a class="button button-primary" href="cheatsheet.html">Command cheat sheet</a>
@@ -108,66 +110,83 @@
 
         <h2>How the skills work</h2>
         <ol class="compact">
-          <li><strong>Plain Markdown, any agent.</strong> Put <code>AGENTS.md</code> + <code>playbook/</code> in context. Tell it to follow <code>AGENTS.md</code>.</li>
-          <li><strong>The profile is the adapter.</strong> Same skills, different <code>ds.profile.json</code> per system.</li>
-          <li><strong>Same loop everywhere.</strong> Inventory → classify → profile → connect → contracts → gate → ship when you say so.</li>
-          <li><strong>Commands are human-gated.</strong> Quoting Check!/New!/Go! is not a command.</li>
-          <li><strong>Health truth is live.</strong> Figma Console / Desktop Bridge for pass/fail. Monitor packs are reports only.</li>
+          <li>
+            <strong>Plain Markdown, any agent.</strong>
+            No special installer. Put the docs in context and say “follow <code>AGENTS.md</code>.”
+          </li>
+          <li>
+            <strong>Your profile does the adapting.</strong>
+            Same playbook for every system; <code>ds.profile.json</code> swaps in <em>your</em> paths and lanes.
+          </li>
+          <li>
+            <strong>One familiar loop.</strong>
+            Look around → classify → profile → connect → contracts → check health → ship when you say so.
+          </li>
+          <li>
+            <strong>You’re the gate.</strong>
+            Mentioning Check!, New!, or Go! in conversation isn’t a command. The agent only runs them when you mean it.
+          </li>
+          <li>
+            <strong>Live Figma is the source of truth.</strong>
+            Pass/fail comes from Desktop Bridge right now — not from an old Monitor pack or snapshot.
+          </li>
         </ol>
 
         <div class="grid-3">
           <div class="card">
             <h3><a href="guide.html">Guide</a></h3>
-            <p>Prerequisites, attach an agent, classify maturity, apply templates, operate.</p>
+            <p>Get set up, point an agent at the kit, and walk through the first loop.</p>
           </div>
           <div class="card">
             <h3><a href="cheatsheet.html">Cheat sheet</a></h3>
-            <p>Every human command, CLI, Check! lane, and copy-paste prompt — one page.</p>
+            <p>Every command, CLI, and copy-paste prompt on one page when you need a reminder.</p>
           </div>
           <div class="card">
             <h3><a href="https://docs.figma-console-mcp.southleft.com/">Console MCP</a></h3>
-            <p>Companion Desktop Bridge for live Figma gates. Not the official Figma plugin MCP.</p>
+            <p>The Desktop Bridge that makes live Figma checks possible (not the official Figma plugin MCP).</p>
           </div>
         </div>
 
         <h2>Maturity</h2>
         <p class="lede">
-          First job is to classify where the system sits. Maturity picks the scaffold mode
-          (<code>greenfield</code>, <code>fill-gaps</code>, or <code>connect</code>) and which Check! lanes stay on.
-          You graduate as implementation, contracts, and live Figma gates land — not by restyling the product.
+          Before scaffolding anything, the agent asks: where is this system today?
+          That answer chooses how we connect (start fresh, fill gaps, or wire an existing product DS)
+          and which health checks actually make sense. You move forward as real code, contracts, and
+          live Figma checks show up — not by making the UI look like someone else’s kit.
         </p>
         <div class="stages" aria-label="Maturity stages">
           <div class="stage s1">
             <small>01</small>
             <strong>Infancy</strong>
-            <span>Bridge libraries; little or no code. Start ops-first (<code>greenfield</code>).</span>
+            <span>Mostly Figma so far, little or no code. We start with ops first.</span>
           </div>
           <div class="stage s2">
             <small>02</small>
             <strong>Partial</strong>
-            <span>Some code + Figma; gaps in ops or product lanes. Fill what’s missing.</span>
+            <span>Some code and Figma, with holes. We fill what’s missing and leave the rest alone.</span>
           </div>
           <div class="stage s3">
             <small>03</small>
             <strong>Disconnected</strong>
-            <span>Rich product DS; weak ops. Connect overlay — map paths, don’t restyle.</span>
+            <span>A real product system that’s hard for agents to run. We connect paths — we don’t restyle it.</span>
           </div>
           <div class="stage s4">
             <small>04</small>
             <strong>Wired</strong>
-            <span>Profile, contracts, checks, and Figma gate habit. Operate Check! / ship.</span>
+            <span>Profile, contracts, and checks are in place. You’re ready to Check! and ship on purpose.</span>
           </div>
         </div>
         <p class="note">
-          Full inventory checklist:
-          <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/maturity.md">maturity.md</a>
-          · modes in the <a href="guide.html#classify">Guide</a>.
+          Want the full checklist?
+          See <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/maturity.md">maturity.md</a>
+          or the <a href="guide.html#classify">classify step in the Guide</a>.
         </p>
 
         <footer class="site-footer">
           <a href="https://github.com/nuclearfessel/design-system-ops">Source</a>
-          · report-only to
+          · reports into
           <a href="https://nuclearfessel.github.io/figma-console-monitor/">Figma Console Monitor</a>
+          (read-only)
         </footer>
       </main>
     </div>

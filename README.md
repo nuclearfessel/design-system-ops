@@ -8,9 +8,9 @@
 
 ## What this is
 
-Not a UI kit. **design-system-ops** is the ops layer you put beside a design system so an agent can run it the same way every time — inventory, maturity, profile, contracts, health, and ship — without rewriting product components or assuming React, Storybook, or any one stack.
+This isn’t a component library. It’s a small kit of instructions you give an AI agent so it can *operate* your design system the same way every time — look around, figure out how mature things are, connect Figma and code, check health, and ship — without rebuilding your UI or assuming you’re on React, Storybook, or any particular stack.
 
-You attach plain Markdown (`AGENTS.md` + `playbook/`) to any agent. A `ds.profile.json` on the *target* system adapts paths, Figma keys, and check lanes. You gate the work: **Check!** burns drift, **New!** starts a clean `updates-fixes` branch, **Go!** ships the target (never the monitor). Figma pass/fail comes from live Desktop Bridge; Monitor packs are reports only.
+Drop `AGENTS.md` and the `playbook/` into the agent’s context and tell it to follow along. A short `ds.profile.json` on *your* system tells it where things live. You’re still in charge of the big verbs: say **Check!** for a health pass, **New!** for a fresh work branch, **Go!** when you’re ready to ship. Figma answers come from a live Desktop Bridge session; anything in the Monitor is just a report.
 
 ---
 

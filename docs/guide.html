@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="site.css" />
     <script src="theme.js"></script>
   </head>
-  <body>
+  <body class="guide-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="site-shell">
       <header class="site-header">
@@ -32,18 +32,38 @@
       </header>
 
       <div class="guide-layout">
-        <nav class="guide-toc" aria-label="On this page">
-          <strong>On this page</strong>
-          <ul>
-            <li><a href="#skills">How the skills work</a></li>
-            <li><a href="#prereqs">Prerequisites</a></li>
-            <li><a href="#attach">Attach an agent</a></li>
-            <li><a href="#classify">Classify &amp; connect</a></li>
-            <li><a href="#operate">Check health &amp; ship</a></li>
-            <li><a href="#rules">Rules</a></li>
-            <li><a href="cheatsheet.html">Cheat sheet →</a></li>
-          </ul>
-        </nav>
+        <details class="toc-panel" open>
+          <summary class="toc-panel-summary">On this page</summary>
+          <nav class="guide-toc" aria-label="Guide sections">
+            <ul>
+              <li>
+                <details class="guide-toc-acc">
+                  <summary><a href="#skills">How the skills work</a></summary>
+                  <ul>
+                    <li><a href="#skills-markdown">Plain Markdown</a></li>
+                    <li><a href="#skills-profile">Profile adapter</a></li>
+                    <li><a href="#skills-loop">Same loop</a></li>
+                    <li><a href="#skills-gated">Human-gated</a></li>
+                    <li><a href="#skills-truth">Live health truth</a></li>
+                  </ul>
+                </details>
+              </li>
+              <li>
+                <details class="guide-toc-acc">
+                  <summary><a href="#install">Install &amp; use</a></summary>
+                  <ul>
+                    <li><a href="#prereqs">Prerequisites</a></li>
+                    <li><a href="#attach">Attach an agent</a></li>
+                    <li><a href="#classify">Classify &amp; connect</a></li>
+                    <li><a href="#operate">Check health &amp; ship</a></li>
+                  </ul>
+                </details>
+              </li>
+              <li><a href="#rules">Rules</a></li>
+              <li><a href="cheatsheet.html">Cheat sheet →</a></li>
+            </ul>
+          </nav>
+        </details>
 
         <main id="main" class="guide-main">
           <h1>Install &amp; use</h1>
@@ -54,14 +74,33 @@
 
           <h2 id="skills">How the skills work</h2>
           <ol class="compact">
-            <li><strong>Plain Markdown, any agent.</strong> <code>AGENTS.md</code> + <code>playbook/</code> in context. Follow <code>AGENTS.md</code>.</li>
-            <li><strong>Profile adapts the system.</strong> <code>ds.profile.json</code> holds paths, Figma keys, lanes — not React/Storybook defaults.</li>
-            <li><strong>Same loop on every stack.</strong> Inventory → classify → profile → scaffold/connect → contracts → <span class="cmd">Check!</span> → <span class="cmd-new">New!</span> / <span class="cmd-go">Go!</span>.</li>
-            <li><strong>Human-gated commands.</strong> Quoting a command while explaining does not run it.</li>
-            <li><strong>Live health truth.</strong> Desktop Bridge for Figma pass/fail. Monitor packs are reports; never ship the monitor.</li>
+            <li id="skills-markdown">
+              <strong>Plain Markdown, any agent.</strong>
+              <code>AGENTS.md</code> + <code>playbook/</code> in context. Follow <code>AGENTS.md</code>.
+            </li>
+            <li id="skills-profile">
+              <strong>Profile adapts the system.</strong>
+              <code>ds.profile.json</code> holds paths, Figma keys, lanes — not React/Storybook defaults.
+            </li>
+            <li id="skills-loop">
+              <strong>Same loop on every stack.</strong>
+              Inventory → classify → profile → scaffold/connect → contracts →
+              <span class="cmd">Check!</span> → <span class="cmd-new">New!</span> /
+              <span class="cmd-go">Go!</span>.
+            </li>
+            <li id="skills-gated">
+              <strong>Human-gated commands.</strong>
+              Quoting a command while explaining does not run it.
+            </li>
+            <li id="skills-truth">
+              <strong>Live health truth.</strong>
+              Desktop Bridge for Figma pass/fail. Monitor packs are reports; never ship the monitor.
+            </li>
           </ol>
 
-          <h2 id="prereqs">1. Prerequisites</h2>
+          <h2 id="install">Install &amp; use</h2>
+
+          <h3 id="prereqs">1. Prerequisites</h3>
           <ul class="compact">
             <li>Node.js <strong>≥ 20</strong></li>
             <li>This kit next to (or reachable from) the <strong>target</strong> design-system repo</li>
@@ -77,17 +116,18 @@
             </li>
           </ul>
 
-          <h2 id="attach">2. Attach an agent</h2>
+          <h3 id="attach">2. Attach an agent</h3>
           <p>
             Add this repo (or at least <code>AGENTS.md</code> + <code>playbook/</code>) to the agent’s context
-            and tell it to follow <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/AGENTS.md"><code>AGENTS.md</code></a>.
+            and tell it to follow
+            <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/AGENTS.md"><code>AGENTS.md</code></a>.
           </p>
           <div class="prompt">
             <label>Say</label>
             <pre>Follow design-system-ops AGENTS.md.</pre>
           </div>
 
-          <h2 id="classify">3. Classify, then connect</h2>
+          <h3 id="classify">3. Classify, then connect</h3>
           <p>From the kit root, pick a mode for the target. Do not restyle product components.</p>
           <pre>node bin/apply-templates.mjs --mode greenfield|connect|fill-gaps \
   --target &lt;dsRoot&gt; --profile &lt;profile.json&gt;</pre>
@@ -127,7 +167,7 @@
             Pair contracts; attach <code>figma.nodeId</code> via Console MCP when unambiguous.
           </p>
 
-          <h2 id="operate">4. Check health and ship</h2>
+          <h3 id="operate">4. Check health and ship</h3>
           <table>
             <thead>
               <tr>
@@ -150,10 +190,7 @@
               </tr>
             </tbody>
           </table>
-          <p>
-            Full command surface:
-            <a href="cheatsheet.html">Cheat sheet</a>.
-          </p>
+          <p>Full command surface: <a href="cheatsheet.html">Cheat sheet</a>.</p>
 
           <h2 id="rules">Rules for the design system</h2>
           <ol class="compact">
@@ -172,5 +209,9 @@
         </main>
       </div>
     </div>
+
+    <script src="guide-toc.js" defer></script>
+    <script src="toc-active.js" defer></script>
+    <script src="toc-panel.js" defer></script>
   </body>
 </html>

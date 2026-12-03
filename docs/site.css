@@ -159,21 +159,24 @@ pre code {
 }
 
 .site-brand .brand-lockup {
-  display: block;
   height: 28px;
   width: auto;
   max-width: min(260px, 52vw);
 }
 
-.brand-lockup--dark {
+.site-brand .brand-lockup--light {
+  display: block;
+}
+
+.site-brand .brand-lockup--dark {
   display: none;
 }
 
-html[data-theme="dark"] .brand-lockup--light {
+html[data-theme="dark"] .site-brand .brand-lockup--light {
   display: none;
 }
 
-html[data-theme="dark"] .brand-lockup--dark {
+html[data-theme="dark"] .site-brand .brand-lockup--dark {
   display: block;
 }
 

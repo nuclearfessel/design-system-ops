@@ -276,12 +276,16 @@
 
           <h2 id="new">New!</h2>
           <ol class="compact">
-            <li>Fetch / update default branch (<code>defaultBranch</code> from profile).</li>
-            <li>Recreate local branch <code>updates-fixes</code> from it (stop if that would discard uncommitted work).</li>
+            <li>Fetch and check out the latest default branch (<code>defaultBranch</code> from profile, or this kit’s default).</li>
+            <li>Create <code>updates-fixes</code> from that default and switch to it.</li>
+            <li>If <code>updates-fixes</code> already exists, delete and recreate it (stop if that would discard uncommitted work).</li>
             <li>Confirm branch, then continue the request.</li>
             <li>Leave unrelated dirty files unstaged.</li>
           </ol>
-          <p class="note">If already on default before edits and you did not say New!, create a short feature branch first — do not commit on default.</p>
+          <p class="note">
+            Day-to-day work always uses <code>updates-fixes</code> — even without saying New!.
+            New! means start fresh from the latest default. Do not invent other feature branch names.
+          </p>
           <div class="prompt">
             <label>Say</label>
             <pre>New!</pre>
@@ -293,13 +297,14 @@
 
           <h2 id="go">Go!</h2>
           <ol class="compact">
-            <li>On feature branch: build published packages if this session changed them; commit with status/diff/log protocol; no secrets, no <code>.tmp/</code>, no empty commit.</li>
+            <li>On <code>updates-fixes</code>: build published packages if this session changed them; commit with status/diff/log protocol; no secrets, no <code>.tmp/</code>, no empty commit.</li>
             <li>Merge into default branch (PR or local merge); do not force-push default.</li>
             <li>Push default branch.</li>
             <li>Release/tag only when consumer package impact (or you asked).</li>
             <li>Delete other local/remote branches except default (+ tags) <strong>in the target repo only</strong>.</li>
             <li>Report SHAs, push, release status, deleted branches.</li>
           </ol>
+          <p class="note">Never New! / Go! the Figma Console Monitor. Scope down only if you say so (e.g. docs only).</p>
           <div class="prompt">
             <label>Say</label>
             <pre>Go!</pre>

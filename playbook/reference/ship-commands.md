@@ -1,27 +1,47 @@
 # New! and Go!
 
-Default integration branch comes from profile `defaultBranch` (`main` or `master`).
+These words are commands. Quoting them while defining or explaining is not a command.
+
+**`New!`** and **`Go!`** are case-sensitive and include the exclamation mark.
+
+Default integration branch: profile `defaultBranch` (`main` or `master`) when operating a target DS. When the workspace is this ops kit, use the kit’s default branch.
+
+All day-to-day work uses **`updates-fixes`** — the same branch **New!** creates — even when the user never says **New!**. See `templates/cursor-rules/work-on-branches.mdc`.
+
+**Never** New! / Go! the Figma Console Monitor app. ds-ops may report status packs into it; only the target design system (or this kit when that is the task) ships.
 
 ## New!
 
-1. Fetch/update default branch.
-2. Recreate local branch `updates-fixes` from it (stop if that would discard uncommitted work).
-3. Confirm branch, then continue the request.
-4. Leave unrelated dirty files unstaged.
+When the user says **New!**:
 
-## Work on a branch
+1. Fetch and check out the latest default branch.
+2. Create branch `updates-fixes` from that default and switch to it.
+3. If `updates-fixes` already exists, delete the local branch and recreate it from the latest default. If that would discard uncommitted work, stop and say so.
+4. Confirm you are on `updates-fixes`, then continue the request.
 
-If on default branch before edits (and user did not say New!), create a short feature branch first. Do not commit directly on the default branch.
+Leave unrelated dirty files unstaged.
+
+## Work on updates-fixes
+
+Before the first edit in a task (unless the user holds off):
+
+1. `git branch --show-current`
+2. If not on `updates-fixes`: check out the existing local branch, or create it from the latest default.
+3. Do not invent other feature branch names. Do not commit on the default branch.
+
+**New!** still means “start fresh” (recreate from latest default). Everyday work without **New!** reuses `updates-fixes`.
 
 ## Go!
 
-Applies only to the **target design system** (or the design-system-ops kit when that is the workspace). **Never** New!/Go! the Figma Console Monitor app — ds-ops may report status packs into it, not ship it.
+When the user says **Go!**, finish the current work (commit, merge, push, optional release, branch cleanup). Scope down only if the user says so (e.g. `docs only`, `no release`).
 
-1. On feature branch: build published packages if this session changed them (profile-defined); commit with status/diff/log protocol; no secrets, no `.tmp/`, no empty commit. Do not stage monitor-repo paths.
-2. Merge into default branch (PR or local merge); do not force-push default.
-3. Push default branch.
-4. Release/tag only when consumer package impact (or user asked).
-5. Delete other local/remote branches except default (+ tags) **in the target repo only**.
+Applies only to the **target design system** (or this kit when that is the workspace). Do not stage monitor-repo paths.
+
+1. On `updates-fixes`: build published packages if this session changed them (profile-defined); commit with status/diff/log protocol; no secrets, no `.tmp/`, no empty commit, no unrelated dirty files.
+2. Merge into the default branch (PR or local merge). Do not force-push default.
+3. Push the default branch.
+4. Release/tag only when consumer package impact (or the user asked).
+5. Delete every other local/remote branch **in that repo only** except default (+ keep tags).
 6. Report SHAs, push, release status, deleted branches.
 
-If Check! + Go! together: Check! first; stop ship on gate failure unless user ordered otherwise.
+If **Check!** + **Go!** together: **Check!** first; stop ship on gate failure unless the user ordered otherwise.

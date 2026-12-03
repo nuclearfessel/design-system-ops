@@ -47,7 +47,9 @@ node bin/apply-templates.mjs --mode greenfield|connect|fill-gaps --target <dsRoo
 | --- | --- |
 | **Check!** | Gate in `playbook/reference/check-gate.md`. Do not commit. |
 | **New!** | Recreate branch `updates-fixes` from latest default branch; continue there. |
-| **Go!** | Ship the **target DS** (or this kit). Never ship `figma-console-monitor`. |
+| **Go!** | Ship the **target DS** (or this kit): commit on `updates-fixes`, merge, push, clean other branches. Never ship `figma-console-monitor`. |
+
+Day-to-day work uses **`updates-fixes`** even without **New!** — see `templates/cursor-rules/work-on-branches.mdc` and `playbook/reference/ship-commands.md`.
 
 ## Check! (summary)
 

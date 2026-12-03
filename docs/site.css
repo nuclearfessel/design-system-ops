@@ -205,7 +205,7 @@ html[data-theme="dark"] .site-brand .brand-lockup--dark {
 
 .theme-toggle {
   appearance: none;
-  border: 1px solid var(--rule);
+  border: 0;
   background: transparent;
   color: var(--ink);
   font: inherit;
@@ -223,7 +223,7 @@ html[data-theme="dark"] .site-brand .brand-lockup--dark {
 
 .theme-toggle:hover,
 .theme-toggle:focus-visible {
-  /* Border stays put — hover feedback is the icon motion only. */
+  /* Hover feedback is the icon motion only. */
   color: var(--ink);
   outline: none;
 }

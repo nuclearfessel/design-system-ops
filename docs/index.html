@@ -6,12 +6,12 @@
     <title>design-system-ops</title>
     <meta
       name="description"
-      content="Stack-agnostic ops skills for design systems: profile, connect, Check!, New!, Go! — with a command cheat sheet."
+      content="The ops layer for design systems: plain-Markdown agent skills that classify maturity, connect Figma and code, Check! health, and ship when you say so."
     />
     <meta property="og:title" content="design-system-ops" />
     <meta
       property="og:description"
-      content="The ops layer for design systems. Skills, gates, and a command cheat sheet."
+      content="Not a UI kit. An ops layer — profile, contracts, Check!, New!, Go! — that works with any stack or Figma alone."
     />
     <meta
       property="og:url"
@@ -88,9 +88,17 @@
       <main id="main" class="page">
         <h1>Ops skills for any design system</h1>
         <p class="lede">
-          Not a UI kit. Plain-Markdown agent skills that classify maturity, connect Figma and code through
-          <code>ds.profile.json</code>, and gate health with <span class="cmd">Check!</span> —
-          on React, Web Components, Vue, mixed monorepos, or Figma alone.
+          Not a UI kit. <strong>design-system-ops</strong> is the ops layer you put beside a design system so an
+          agent can run it the same way every time — inventory, maturity, profile, contracts, health, and ship —
+          without rewriting product components or assuming React, Storybook, or any one stack.
+        </p>
+        <p class="lede">
+          You attach plain Markdown (<code>AGENTS.md</code> + <code>playbook/</code>) to any agent. A
+          <code>ds.profile.json</code> on the <em>target</em> system adapts paths, Figma keys, and check lanes.
+          You gate the work: <span class="cmd">Check!</span> burns drift,
+          <span class="cmd-new">New!</span> starts a clean <code>updates-fixes</code> branch,
+          <span class="cmd-go">Go!</span> ships the target (never the monitor).
+          Figma pass/fail comes from live Desktop Bridge; Monitor packs are reports only.
         </p>
         <div class="cta-row">
           <a class="button button-primary" href="cheatsheet.html">Command cheat sheet</a>

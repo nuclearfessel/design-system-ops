@@ -1,14 +1,20 @@
 <p align="center">
-  <img src="docs/brand/directions/B-gatehouse.svg" alt="design-system-ops — the ops layer for design systems" width="100%">
+  <img src="docs/brand/directions/B-gatehouse-hero-light.svg" alt="The ops layer for design systems" width="100%">
 </p>
 
-**Docs:** [Guide](https://nuclearfessel.github.io/design-system-ops/guide.html) · [Command cheat sheet](https://nuclearfessel.github.io/design-system-ops/cheatsheet.html) · [Site](https://nuclearfessel.github.io/design-system-ops/)
+**Docs:** [Site](https://nuclearfessel.github.io/design-system-ops/) · [Guide](https://nuclearfessel.github.io/design-system-ops/guide.html) · [Command cheat sheet](https://nuclearfessel.github.io/design-system-ops/cheatsheet.html)
+
+---
+
+## What this is
+
+Not a UI kit. **design-system-ops** is the ops layer you put beside a design system so an agent can run it the same way every time — inventory, maturity, profile, contracts, health, and ship — without rewriting product components or assuming React, Storybook, or any one stack.
+
+You attach plain Markdown (`AGENTS.md` + `playbook/`) to any agent. A `ds.profile.json` on the *target* system adapts paths, Figma keys, and check lanes. You gate the work: **Check!** burns drift, **New!** starts a clean `updates-fixes` branch, **Go!** ships the target (never the monitor). Figma pass/fail comes from live Desktop Bridge; Monitor packs are reports only.
 
 ---
 
 ## How the skills work
-
-These are **design-system ops skills**, not a UI kit and not tied to one framework.
 
 1. **Plain Markdown, any agent.** Put `AGENTS.md` + `playbook/` in the agent’s context (any IDE or host). Tell it to follow `AGENTS.md`. No product-specific install is required for the skills to run.
 2. **The profile is the adapter.** `ds.profile.json` on the **target** design system names that system’s paths, Figma keys, token format, docs host, and which check lanes are on. React, Web Components, Vue, mixed monorepos, or Figma-only — same skills, different profile.

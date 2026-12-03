@@ -29,26 +29,69 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="site-shell">
       <header class="site-header">
-        <div class="site-header-start">
-          <a class="site-brand" href="./">
-            <img src="brand/SVG/dso-mark-colour-light.svg" alt="" width="28" height="28" />
-            design-system-ops
-          </a>
-          <button type="button" class="theme-toggle" data-theme-toggle>Theme</button>
-        </div>
+        <a class="site-brand" href="./">
+          <img
+            class="brand-lockup brand-lockup--light"
+            src="brand/PNG/dso-lockup-colour-light-header.png"
+            alt="design-system-ops"
+            width="260"
+            height="28"
+          />
+          <img
+            class="brand-lockup brand-lockup--dark"
+            src="brand/PNG/dso-lockup-colour-dark-header.png"
+            alt=""
+            width="260"
+            height="28"
+          />
+        </a>
         <nav class="site-nav" aria-label="Primary">
           <a href="./" aria-current="page">Home</a>
           <a href="guide.html">Guide</a>
           <a href="cheatsheet.html">Cheat sheet</a>
           <a href="https://github.com/nuclearfessel/design-system-ops">GitHub</a>
+          <button type="button" class="theme-toggle" data-theme-toggle>
+            <span class="theme-icon-stack" aria-hidden="true">
+              <span class="theme-icon theme-icon--light">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" />
+                  <path
+                    d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="square"
+                  />
+                </svg>
+              </span>
+              <span class="theme-icon theme-icon--dark">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M16.4 13.2A6.6 6.6 0 0 1 10.8 7.6 6.2 6.2 0 1 0 16.4 13.2Z"
+                  />
+                </svg>
+              </span>
+            </span>
+          </button>
         </nav>
       </header>
     </div>
 
     <div class="hero-band">
       <img
-        src="brand/directions/B-gatehouse.svg"
-        alt="design-system-ops — the ops layer for design systems"
+        class="hero-img hero-img--light"
+        src="brand/directions/B-gatehouse-hero-light.png"
+        alt="The ops layer for design systems. Not a UI kit — Check!, New!, Go!."
+        width="1024"
+        height="364"
+      />
+      <img
+        class="hero-img hero-img--dark"
+        src="brand/directions/B-gatehouse-hero-dark.png"
+        alt=""
+        width="1024"
+        height="364"
+        aria-hidden="true"
       />
     </div>
 
@@ -105,5 +148,8 @@
         </footer>
       </main>
     </div>
+
+    <button type="button" id="back-to-top" class="back-to-top" hidden>Back to top</button>
+    <script src="back-to-top.js" defer></script>
   </body>
 </html>

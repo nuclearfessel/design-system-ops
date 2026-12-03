@@ -20,11 +20,15 @@
     root.setAttribute("data-theme", theme);
     document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
       var next = theme === "light" ? "dark" : "light";
+      button.setAttribute("aria-pressed", "true");
       button.setAttribute(
         "aria-label",
-        theme === "light" ? "Theme: light. Switch to dark." : "Theme: dark. Switch to light."
+        theme === "light"
+          ? "Theme: light. Switch to dark."
+          : "Theme: dark. Switch to light."
       );
       button.dataset.nextTheme = next;
+      button.dataset.theme = theme;
     });
   }
 
@@ -41,6 +45,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     apply(stored());
   });
+
   document.addEventListener("click", function (event) {
     var button = event.target.closest("[data-theme-toggle]");
     if (!button) return;

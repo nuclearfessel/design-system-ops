@@ -10,6 +10,11 @@
       "type": "string",
       "description": "Public component identity (export name, custom element, etc.)"
     },
+    "opsStatus": {
+      "type": "string",
+      "enum": ["proposed", "accepted"],
+      "description": "proposed = AI/stub draft awaiting human accept; accepted (or omitted) = Check! may treat as real. Proposed contracts fail the contracts lane."
+    },
     "taxonomy": {
       "type": "string",
       "enum": ["atom", "molecule", "organism"],

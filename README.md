@@ -20,7 +20,19 @@ Drop `AGENTS.md` and the `playbook/` into the agent’s context and tell it to f
 2. **The profile is the adapter.** `ds.profile.json` on the **target** design system names that system’s paths, Figma keys, token format, docs host, and which check lanes are on. React, Web Components, Vue, mixed monorepos, or Figma-only — same skills, different profile.
 3. **Same loop on every system.** Inventory → classify maturity → profile → scaffold/connect → pair contracts → gate with **Check!** → ship with **New!** / **Go!** when you say so. The agent works in the target DS root; this kit stays available for `bin/apply-templates.mjs`.
 4. **Commands are human-gated.** Quoting Check!/New!/Go! while explaining is not a command. The skills only run those gates when you say them.
-5. **Health truth is live.** Offline checks follow enabled lanes in the profile. Figma pass/fail comes from Figma Console / Desktop Bridge. Monitor packs and snapshots are reports, not truth. The monitor app itself is never edited or shipped.
+5. **Health truth is live.** AI authors contracts; Check! refuses; Monitor only displays. Offline checks follow enabled lanes in the profile. Figma pass/fail comes from Figma Console / Desktop Bridge. Monitor packs and snapshots are reports, not truth. The monitor app itself is never edited or shipped.
+
+### Who decides (skills core)
+
+This split is **not** site-only copy. Agents follow it because it lives in the kit itself:
+
+| Role | Where it lives |
+| --- | --- |
+| **Author** | Setup / propose stubs / pair nodes — soft answers in `ds.intent.json` |
+| **Refuse** | [`AGENTS.md`](AGENTS.md), [`check-gate.md`](playbook/reference/check-gate.md), Check! scripts — profile + accepted contracts + live Bridge only |
+| **Display** | Shipping Monitor or Lab status packs — reports only ([`monitor.md`](playbook/reference/monitor.md)) |
+
+Full write-up: [`determinism.md`](playbook/reference/determinism.md).
 
 Canonical load order: [`AGENTS.md`](AGENTS.md) → [`playbook/`](playbook/README.md) → the reference you need for the current step.
 
@@ -33,7 +45,7 @@ Canonical load order: [`AGENTS.md`](AGENTS.md) → [`playbook/`](playbook/README
 - Node.js **≥ 20**
 - This kit next to (or reachable from) the **target** design-system repo
 - For Figma gates: **Figma Desktop** + **[Figma Console MCP](https://docs.figma-console-mcp.southleft.com/) / Desktop Bridge** — not the official Figma plugin MCP
-- Optional: `figma-console-monitor` sibling / `FIGMA_CONSOLE_MONITOR_ROOT` for status **reporting only**
+- Optional Monitor board (shipping or Lab) next to the DS for status **reporting only** — see [monitor.md](playbook/reference/monitor.md); never edit or ship either
 
 ### 2. Attach an agent
 
@@ -85,7 +97,7 @@ Quoting these words while explaining is not a command.
 | --- | --- |
 | **Check!** | Gate the design system: offline checks + live Figma Console. Fix findings. Do not commit. |
 | **New!** | Recreate branch `updates-fixes` from the latest default branch; continue there. |
-| **Go!** | Ship the **target design system**. Never ship `figma-console-monitor`. |
+| **Go!** | Ship the **target design system**. Never ship `figma-console-monitor` or `figma-console-monitor-lab`. |
 
 ```text
 Follow design-system-ops AGENTS.md. Connect this existing design system — do not change product components.
@@ -116,7 +128,7 @@ Full gate: [check-gate.md](playbook/reference/check-gate.md) · ship: [ship-comm
 1. Follow `ds.profile.json` — do not invent React/Storybook defaults the system does not use.
 2. Desktop Bridge is live Figma evidence for a check — not a forever single source of truth. Do not invent Agree from monitor packs or System Status snapshots. Once contracts are paired (Disconnected / Wired), neither Figma nor code alone wins; Check! judges both against the contract.
 3. Do not restyle product components to match another design system.
-4. Figma Console Monitor is **read/report-only** — report status packs when present; never edit or ship that app.
+4. Figma Console Monitor (shipping **and** Lab) is **read/report-only** — report status packs when present; never edit or ship either app.
 
 ---
 

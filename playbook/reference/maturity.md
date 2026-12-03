@@ -18,7 +18,7 @@
 - [ ] Existing lint/test/a11y
 - [ ] `ds.profile.json`, contracts dir, `check*` scripts, agent/repo rules for Check!/New!/Go!
 - [ ] System status / metrics artifacts
-- [ ] Monitor sibling or `FIGMA_CONSOLE_MONITOR_ROOT`
+- [ ] Monitor sibling (`figma-console-monitor` or `figma-console-monitor-lab`) or `FIGMA_CONSOLE_MONITOR_ROOT` / `FIGMA_CONSOLE_MONITOR_LAB_ROOT`
 
 ## Classify
 

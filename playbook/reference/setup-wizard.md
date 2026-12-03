@@ -6,8 +6,10 @@ The setup wizard is a short interview that prepares a folder for design-system-o
 
 It asks where your system is today (Figma-only, partial, or Figma + code unpaired), where files should live, and a few preferences. Then it writes:
 
-1. **`ds.intent.json`** — a record of your answers (audit trail; not used as Check! truth).
-2. **`ds.profile.json`** — the settings file the agent actually uses for paths, Figma keys, and which checks are on.
+1. **`ds.intent.json`** — a record of your answers (audit trail). **Check! never reads it** and must not re-interview.
+2. **`ds.profile.json`** — the settings file the agent and gates actually use for paths, Figma keys, and which checks are on.
+
+Authority split: **AI authors contracts; Check! refuses; Monitor only displays** — [determinism.md](determinism.md).
 
 Optionally it can copy a repo from GitHub/GitLab into that folder, and optionally lay down ops templates (`apply-templates`).
 

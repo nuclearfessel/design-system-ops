@@ -61,6 +61,7 @@
           <nav class="guide-toc" aria-label="Cheat sheet sections">
             <ul>
               <li><a href="#legend">Legend</a></li>
+              <li><a href="#authority">Who does what</a></li>
               <li><a href="#human">Human commands</a></li>
               <li>
                 <details class="guide-toc-acc">
@@ -91,6 +92,7 @@
                     <li><a href="#cli">apply-templates</a></li>
                     <li><a href="#profile">Profile</a></li>
                     <li><a href="#contracts">Contracts</a></li>
+                    <li><a href="#propose">Propose stubs</a></li>
                     <li><a href="#connect">Connect existing</a></li>
                     <li><a href="#monitor">Monitor report</a></li>
                   </ul>
@@ -132,6 +134,7 @@
           </p>
           <p class="note">
             Quoting a command while explaining is <strong>not</strong> a command. Say it only when you mean it.
+            Remember: AI authors contracts; <span class="cmd">Check!</span> refuses; Monitor only displays.
           </p>
 
           <h2 id="legend">Legend</h2>
@@ -163,8 +166,38 @@
                 <td>Target root</td>
                 <td>The design-system repo you are operating — not this kit, unless the kit itself is the task</td>
               </tr>
+              <tr>
+                <td><code>opsStatus</code></td>
+                <td><code>proposed</code> stubs fail Check! until a human sets <code>accepted</code></td>
+              </tr>
+              <tr>
+                <td>Status pack</td>
+                <td><code>.tmp/check-status-pack.json</code> — lane receipt for the board; not Agree truth</td>
+              </tr>
             </tbody>
           </table>
+
+          <h2 id="authority">Who does what</h2>
+          <p class="lede">
+            Skills core (<code>AGENTS.md</code> + playbook + Check! scripts) — this page is the quick reminder.
+          </p>
+          <div class="split-flow" aria-label="Authority split">
+            <div class="card">
+              <p class="card-kicker">Author</p>
+              <h3>You + AI</h3>
+              <p>Intent interview, propose stubs, pair nodes. Check! never re-interviews.</p>
+            </div>
+            <div class="card">
+              <p class="card-kicker">Refuse</p>
+              <h3><span class="cmd">Check!</span></h3>
+              <p>Profile + contracts + live Bridge. Same inputs → same pass/fail.</p>
+            </div>
+            <div class="card">
+              <p class="card-kicker">Display</p>
+              <h3>Monitor</h3>
+              <p>Shows the last receipt. Soft-skip if absent. Packs ≠ truth.</p>
+            </div>
+          </div>
 
           <h2 id="human">Human commands</h2>
           <table class="table-lead">
@@ -183,8 +216,8 @@
             <tbody>
               <tr>
                 <td><span class="cmd">Check!</span></td>
-                <td>Run enabled offline lanes + live Figma Console gate; fix findings; write status; soft-report to monitor</td>
-                <td>Commit during Check!</td>
+                <td>Run enabled offline lanes + live Figma Console gate; fix findings; write status pack; soft-report to monitor</td>
+                <td>Commit; re-interview; invent Agree; treat packs as truth</td>
               </tr>
               <tr>
                 <td><span class="cmd-new">New!</span></td>
@@ -194,7 +227,7 @@
               <tr>
                 <td><span class="cmd-go">Go!</span></td>
                 <td>Commit (no secrets / <code>.tmp/</code>), merge to default, push target DS; report SHAs</td>
-                <td>Ship <code>figma-console-monitor</code>; force-push default</td>
+                <td>Ship Monitor or Lab; force-push default</td>
               </tr>
             </tbody>
           </table>
@@ -215,8 +248,9 @@
             <li>Use <strong>Figma Console MCP</strong> (<code>user-figma-console</code>) — never official Figma MCP for these gates.</li>
             <li><strong>Live Bridge only</strong> — reconnect, diagnose, list open files; <code>refreshCache: true</code> before Foundations audit.</li>
             <li>Enable toolsets as needed: inspect, components, parity, docs, extraction, variables, assets (+ debug).</li>
-            <li>Fix findings you can (critical / warning / info). Defer only with a blocker.</li>
-            <li>Write <code>.tmp/figma-system-status.json</code>; refresh system-status when enabled; <strong>report</strong> to monitor if present (soft-skip if absent).</li>
+            <li>Fix findings you can (critical / warning / info). Defer only with a blocker. Proposed contracts fail until accepted.</li>
+            <li>Do <strong>not</strong> re-run setup or read <code>ds.intent.json</code> as truth.</li>
+            <li>Write <code>.tmp/check-status-pack.json</code> + <code>.tmp/figma-system-status.json</code>; refresh system-status when enabled; <strong>report</strong> to monitor if present (soft-skip if absent).</li>
           </ol>
 
           <h3 id="check-offline">A. Offline lanes (enabled only)</h3>
@@ -482,12 +516,22 @@ node bin/setup-wizard.mjs --target &lt;folder&gt; --preset infancy|partial|disco
           <ul class="compact">
             <li>Live under <code>paths.contractsDir</code>.</li>
             <li>Pair each public component identity; attach <code>figma.nodeId</code> via Console MCP when unambiguous.</li>
+            <li><code>opsStatus: proposed</code> fails Check! until a human sets <code>accepted</code>.</li>
             <li>Composition allowlist prefixes come from the profile.</li>
             <li>Names starting with <code>_</code> or <code>.</code> are unpublished / untracked.</li>
           </ul>
           <div class="prompt">
             <label>Say</label>
             <pre>Wire contracts for Button and Input. Attach figma.nodeId when unambiguous.</pre>
+          </div>
+
+          <h2 id="propose">Propose stubs</h2>
+          <p class="lede">Draft for human accept — never invents Agree or node ids.</p>
+          <pre>node bin/propose-contracts.mjs --target &lt;folder&gt; --name Button
+npm run test:fixtures</pre>
+          <div class="prompt">
+            <label>Say</label>
+            <pre>Propose contract stubs for Button and Input. Leave opsStatus proposed until I accept them.</pre>
           </div>
 
           <h2 id="connect">Connect existing</h2>
@@ -499,12 +543,57 @@ node bin/setup-wizard.mjs --target &lt;folder&gt; --preset infancy|partial|disco
           </div>
 
           <h2 id="monitor">Monitor report-only</h2>
-          <ul class="compact">
-            <li>Allowed: sync status pack into monitor when present.</li>
-            <li>Forbidden: edit monitor source, commit/merge/push/release monitor, New!/Go! the monitor, “fix” monitor UI as part of DS ops.</li>
-            <li>Resolve root: <code>FIGMA_CONSOLE_MONITOR_ROOT</code> or sibling <code>figma-console-monitor</code>.</li>
-            <li>If absent: soft-skip. Never claim “monitor updated.”</li>
-          </ul>
+          <p class="lede">
+            Display the last Check! receipt. Shipping or Lab — never edit or ship either.
+          </p>
+          <table class="table-lead">
+            <thead>
+              <tr>
+                <th>Do</th>
+                <th>Don’t</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Keep a board folder next to the DS, or set an env</td>
+                <td>Edit Monitor / Lab source from DS ops</td>
+              </tr>
+              <tr>
+                <td>Say <span class="cmd">Check!</span> — report if a board is found</td>
+                <td><span class="cmd-new">New!</span> / <span class="cmd-go">Go!</span> either board</td>
+              </tr>
+              <tr>
+                <td>Soft-skip quietly if no board</td>
+                <td>Claim “Monitor updated” when it wasn’t</td>
+              </tr>
+            </tbody>
+          </table>
+          <table class="table-lead">
+            <thead>
+              <tr>
+                <th>Board</th>
+                <th>Folder</th>
+                <th>Env</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Shipping (default)</td>
+                <td><code>figma-console-monitor</code></td>
+                <td><code>FIGMA_CONSOLE_MONITOR_ROOT</code></td>
+              </tr>
+              <tr>
+                <td>Lab</td>
+                <td><code>figma-console-monitor-lab</code></td>
+                <td><code>FIGMA_CONSOLE_MONITOR_LAB_ROOT</code></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="note">
+            Resolve: shipping env → Lab env → shipping sibling → Lab sibling.
+            Detail: <a href="guide.html#companions-boards">Guide</a> ·
+            <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/monitor.md">monitor.md</a>.
+          </p>
 
           <h2 id="prompts">Prompt library</h2>
 
@@ -548,6 +637,9 @@ node bin/setup-wizard.mjs --target &lt;folder&gt; --preset infancy|partial|disco
 
           <h3 id="prompts-contracts">Contracts / Figma</h3>
           <div class="prompt">
+            <pre>Propose contract stubs for the public exports. Leave opsStatus proposed until I accept them.</pre>
+          </div>
+          <div class="prompt">
             <pre>Pair contracts for all public exports. Attach figma.nodeId when unambiguous.</pre>
           </div>
           <div class="prompt">
@@ -582,6 +674,7 @@ node bin/setup-wizard.mjs --target &lt;folder&gt; --preset infancy|partial|disco
 
           <h2 id="rules">Hard rules</h2>
           <p class="note">
+            AI authors contracts; <span class="cmd">Check!</span> refuses; Monitor only displays.
             These keep the agent on <em>your</em> system — not on a default stack, a canned Agree report, or the monitor app.
           </p>
           <ol class="compact">
@@ -603,13 +696,12 @@ node bin/setup-wizard.mjs --target &lt;folder&gt; --preset infancy|partial|disco
             </li>
             <li>
               <strong>Monitor is read/report-only.</strong>
-              You may report status packs into Figma Console Monitor when it is present (soft-skip if absent).
-              Never edit, commit, merge, push, release, or run <span class="cmd-new">New!</span> / <span class="cmd-go">Go!</span> on the monitor app.
+              Report into shipping or Lab when present; soft-skip if not.
+              Never edit or <span class="cmd-go">Go!</span> either board from DS ops.
             </li>
             <li>
               <strong>Only the target ships via <span class="cmd-go">Go!</span>.</strong>
-              Ship the design-system repo you are operating (or this ops kit when that is the task).
-              Never ship <code>figma-console-monitor</code>.
+              Ship the design system (or this kit) — never shipping Monitor or Lab.
             </li>
           </ol>
 

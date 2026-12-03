@@ -71,15 +71,15 @@
         class="hero-img hero-img--light"
         src="brand/directions/B-gatehouse-hero-light.svg"
         alt="The ops layer for design systems. Not a UI kit — Check!, New!, Go!."
-        width="1280"
-        height="456"
+        width="1080"
+        height="420"
       />
       <img
         class="hero-img hero-img--dark"
         src="brand/directions/B-gatehouse-hero-dark.svg"
         alt=""
-        width="1280"
-        height="456"
+        width="1080"
+        height="420"
         aria-hidden="true"
       />
     </div>
@@ -102,11 +102,43 @@
           <span class="cmd-go">Go!</span> when you’re ready to ship.
           Figma answers come from a live Desktop Bridge session; anything sitting in the Monitor is just a report.
         </p>
+        <p class="lede">
+          One line to remember:
+          <strong>AI authors contracts; <span class="cmd">Check!</span> refuses; Monitor only displays.</strong>
+        </p>
         <div class="cta-row">
           <a class="button button-primary" href="cheatsheet.html">Command cheat sheet</a>
           <a class="button" href="guide.html">Install &amp; use</a>
           <a class="button button-check" href="cheatsheet.html#check">Check!</a>
         </div>
+
+        <h2 id="authority">Who does what</h2>
+        <p class="lede">
+          This is the <strong>skills core</strong> — not just this site.
+          Agents follow it via <code>AGENTS.md</code>, the playbook, and the Check! scripts.
+        </p>
+        <div class="split-flow" aria-label="Authority split">
+          <div class="card">
+            <p class="card-kicker">Author</p>
+            <h3>You + AI</h3>
+            <p>Interview once. Propose stubs. Pair when it’s clear. Soft answers stay in intent — Check! never re-asks.</p>
+          </div>
+          <div class="card">
+            <p class="card-kicker">Refuse</p>
+            <h3><span class="cmd">Check!</span></h3>
+            <p>Same inputs → same pass/fail. Profile + contracts + live Bridge. Proposed stubs fail until you accept them.</p>
+          </div>
+          <div class="card">
+            <p class="card-kicker">Display</p>
+            <h3>Monitor</h3>
+            <p>Optional board for the last gate receipt. Soft-skip if missing. Packs are reports — not truth.</p>
+          </div>
+        </div>
+        <p class="note">
+          Detail in the <a href="guide.html#authority">Guide</a>
+          and
+          <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/determinism.md">determinism.md</a>.
+        </p>
 
         <h2>How the skills work</h2>
         <ol class="compact">
@@ -128,6 +160,7 @@
           </li>
           <li>
             <strong>Health truth depends on maturity.</strong>
+            AI authors contracts; <span class="cmd">Check!</span> refuses; Monitor only displays.
             Never trust Monitor packs or snapshots. Early on, live Figma (Desktop Bridge) is what exists.
             Once contracts are paired (Disconnected / Wired), neither Figma nor code alone wins —
             <span class="cmd">Check!</span> judges both against the contract.
@@ -174,12 +207,13 @@
             </p>
           </div>
           <div class="card">
-            <p class="card-kicker">Dashboard</p>
+            <p class="card-kicker">Display</p>
             <h3><a href="https://nuclearfessel.github.io/figma-console-monitor/">Monitor</a></h3>
             <p>
-              Optional. After <span class="cmd">Check!</span>, this kit may report a status pack
-              so the board matches what just ran. Soft-skip if it’s absent. We never edit or ship it
-              from here.
+              Optional board for the last <span class="cmd">Check!</span> receipt
+              (shipping or Lab). No board? Soft-skip. Packs aren’t truth —
+              we never edit or ship either from here.
+              <a href="guide.html#companions-boards">How to hook one up →</a>
             </p>
           </div>
         </div>

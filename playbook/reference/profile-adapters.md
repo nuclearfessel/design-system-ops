@@ -2,7 +2,7 @@
 
 The profile is the **only** place stack-specific paths and capabilities live for runtime checks.
 
-**Intent companion:** the setup wizard may also write `ds.intent.json` — a record of interview answers (maturity choice, clone URL, pairing bar, and so on). Agents and Check! lanes read **`ds.profile.json`**, not intent. See [`setup-wizard.md`](setup-wizard.md).
+**Intent companion:** the setup wizard may also write `ds.intent.json` — a record of interview answers (maturity choice, clone URL, pairing bar, and so on). Agents and Check! lanes read **`ds.profile.json`**, not intent. Check! must never re-interview. See [`setup-wizard.md`](setup-wizard.md) and [`determinism.md`](determinism.md).
 
 ## Required-ish fields
 
@@ -44,7 +44,12 @@ The profile is the **only** place stack-specific paths and capabilities live for
     "figmaConsole": true,
     "monitor": true
   },
-  "monitor": { "rootEnv": "FIGMA_CONSOLE_MONITOR_ROOT", "siblingName": "figma-console-monitor" },
+  "monitor": {
+    "rootEnv": "FIGMA_CONSOLE_MONITOR_ROOT",
+    "labRootEnv": "FIGMA_CONSOLE_MONITOR_LAB_ROOT",
+    "siblingName": "figma-console-monitor",
+    "siblingNames": ["figma-console-monitor", "figma-console-monitor-lab"]
+  },
   "classPrefixes": []
 }
 ```

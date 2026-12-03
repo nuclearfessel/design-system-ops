@@ -56,7 +56,12 @@ export function loadProfile() {
       figmaConsole: true,
       monitor: true,
     },
-    monitor: { rootEnv: 'FIGMA_CONSOLE_MONITOR_ROOT', siblingName: 'figma-console-monitor' },
+    monitor: {
+      rootEnv: 'FIGMA_CONSOLE_MONITOR_ROOT',
+      labRootEnv: 'FIGMA_CONSOLE_MONITOR_LAB_ROOT',
+      siblingName: 'figma-console-monitor',
+      siblingNames: ['figma-console-monitor', 'figma-console-monitor-lab'],
+    },
   }
 }
 

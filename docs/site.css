@@ -473,7 +473,7 @@ html[data-theme="dark"] .theme-toggle:focus-visible .theme-icon--dark {
 }
 
 .hero-band .hero-img {
-  width: min(1280px, 100%);
+  width: var(--shell);
   height: auto;
   margin-inline: auto;
 }
@@ -804,6 +804,23 @@ p {
 
 .companions.grid-3 .card .card-kicker + h3 {
   margin-top: 0;
+}
+
+.split-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0 20px;
+}
+
+.split-flow .card {
+  min-height: 100%;
+}
+
+@media (max-width: 700px) {
+  .split-flow {
+    grid-template-columns: 1fr;
+  }
 }
 
 .setup-flow {

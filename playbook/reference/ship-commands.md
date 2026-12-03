@@ -35,7 +35,7 @@ Before the first edit in a task (unless the user holds off):
 
 When the user says **Go!**, finish the current work (commit, merge, push, optional release, branch cleanup). Scope down only if the user says so (e.g. `docs only`, `no release`).
 
-Applies only to the **target design system** (or this kit when that is the workspace). Do not stage monitor-repo paths.
+Applies only to the **target design system** (or this kit when that is the workspace). Do not stage paths from `figma-console-monitor` or `figma-console-monitor-lab`.
 
 1. On `updates-fixes`: build published packages if this session changed them (profile-defined); commit with status/diff/log protocol; no secrets, no `.tmp/`, no empty commit, no unrelated dirty files.
 2. Merge into the default branch (PR or local merge). Do not force-push default.

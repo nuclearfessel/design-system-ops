@@ -1,5 +1,6 @@
 {
   "name": "ExampleComponent",
+  "opsStatus": "accepted",
   "taxonomy": "atom",
   "summary": "Stub contract invented from Figma inventory — fill docs and props as the implementation grows.",
   "figma": {

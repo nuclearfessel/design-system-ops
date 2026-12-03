@@ -2,6 +2,8 @@
 
 Ops layer for design systems. **Not** a UI framework. Simple DS is one adapter example.
 
+**AI authors contracts; Check! refuses; Monitor only displays.** Details: [determinism.md](reference/determinism.md).
+
 Start from the kit root [`AGENTS.md`](../AGENTS.md), then use this folder.
 
 ## When operating
@@ -11,7 +13,7 @@ Start from the kit root [`AGENTS.md`](../AGENTS.md), then use this folder.
 3. Prefer the [setup wizard](reference/setup-wizard.md) (`npm run setup`) to write `ds.intent.json` + `ds.profile.json`; otherwise draft the profile by hand.
 4. Classify stage → scaffold/connect (if needed) → run **enabled** gate lanes only.
 5. Never invent Figma Agree from packs/snapshots. Never rewrite product components to “look like Simple DS.”
-6. **Figma Console Monitor is read/report-only.** Soft-sync status packs when present. Never edit, scaffold into, commit, merge, push, release, or otherwise ship the monitor app (`figma-console-monitor`). Only the target design system ships.
+6. **Figma Console Monitor (shipping + Lab) is read/report-only.** Soft-sync status packs when present (`figma-console-monitor` or `figma-console-monitor-lab`). Never edit, scaffold into, commit, merge, push, release, or otherwise ship either monitor. Only the target design system ships. See [monitor.md](reference/monitor.md).
 
 ## Stages
 
@@ -30,6 +32,7 @@ Quoting these words while explaining is not a command.
 
 - **Check!** → [check-gate.md](reference/check-gate.md) (Figma-first subset if infancy)
 - **New!** / **Go!** → [ship-commands.md](reference/ship-commands.md)
+- Determinism split → [determinism.md](reference/determinism.md)
 - Monitor report → [monitor.md](reference/monitor.md)
 
 ## Kit CLIs
@@ -39,6 +42,8 @@ From the kit root:
 ```bash
 node bin/setup-wizard.mjs --target <dsRoot>
 node bin/apply-templates.mjs --mode greenfield|connect|fill-gaps --target <dsRoot> --profile <profile.json>
+node bin/propose-contracts.mjs --target <dsRoot> --name Button
+npm run test:fixtures
 ```
 
 ## Hard rules

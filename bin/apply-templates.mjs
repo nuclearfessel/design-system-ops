@@ -145,7 +145,7 @@ copyDirFiles(path.join(kitRoot, 'templates/cursor-rules'), path.join(targetRoot,
   force,
 })
 
-// System stubs
+// System stubs + Check! status pack schema (display/report only)
 copyFile(
   path.join(kitRoot, 'templates/system/system-status.snapshot.json'),
   path.join(systemBase, 'system-status.snapshot.json'),
@@ -154,6 +154,11 @@ copyFile(
 copyFile(
   path.join(kitRoot, 'templates/system/metrics/latest.json'),
   path.join(systemBase, 'metrics/latest.json'),
+  { force },
+)
+copyFile(
+  path.join(kitRoot, 'templates/system/status-pack.schema.json'),
+  path.join(systemBase, 'status-pack.schema.json'),
   { force },
 )
 

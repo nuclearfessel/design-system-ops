@@ -38,7 +38,9 @@
   },
   "monitor": {
     "rootEnv": "FIGMA_CONSOLE_MONITOR_ROOT",
-    "siblingName": "figma-console-monitor"
+    "labRootEnv": "FIGMA_CONSOLE_MONITOR_LAB_ROOT",
+    "siblingName": "figma-console-monitor",
+    "siblingNames": ["figma-console-monitor", "figma-console-monitor-lab"]
   },
   "classPrefixes": []
 }

@@ -74,6 +74,18 @@
               </li>
               <li>
                 <details class="guide-toc-acc">
+                  <summary><a href="#authority">Who does what</a></summary>
+                  <ul>
+                    <li><a href="#authority-author">Author</a></li>
+                    <li><a href="#authority-refuse">Refuse</a></li>
+                    <li><a href="#authority-display">Display</a></li>
+                    <li><a href="#authority-where">Where it lives</a></li>
+                    <li><a href="#authority-contracts">Propose → accept</a></li>
+                  </ul>
+                </details>
+              </li>
+              <li>
+                <details class="guide-toc-acc">
                   <summary><a href="#install">Install &amp; use</a></summary>
                   <ul>
                     <li><a href="#prereqs">Prerequisites</a></li>
@@ -93,6 +105,7 @@
                     <li><a href="#companions-ops">Playbook</a></li>
                     <li><a href="#companions-mcp">Console MCP</a></li>
                     <li><a href="#companions-monitor">Monitor</a></li>
+                    <li><a href="#companions-boards">Shipping vs Lab</a></li>
                     <li><a href="#companions-together">How they fit</a></li>
                   </ul>
                 </details>
@@ -143,11 +156,72 @@
             </li>
             <li id="skills-truth">
               <strong>Health truth depends on maturity.</strong>
+              AI authors contracts; <span class="cmd">Check!</span> refuses; Monitor only displays.
               Monitor packs are never pass/fail. Early on, Desktop Bridge reads live Figma as what exists.
               Once contracts are paired (Disconnected / Wired), neither Figma nor code alone wins —
               <span class="cmd">Check!</span> judges both against the contract.
             </li>
           </ol>
+
+          <h2 id="authority">Who does what</h2>
+          <p class="lede">
+            One line to remember:
+            <strong>AI authors contracts; <span class="cmd">Check!</span> refuses; Monitor only displays.</strong>
+          </p>
+          <p>
+            This is the <strong>meat of the skills</strong>, not marketing for this site.
+            The same rules live in <code>AGENTS.md</code>, the playbook refs, and the Check! scripts —
+            so any agent that loads the kit behaves this way.
+          </p>
+
+          <div class="split-flow" aria-label="Authority split">
+            <div class="card" id="authority-author">
+              <p class="card-kicker">01 · Author</p>
+              <h3>You + AI</h3>
+              <p>
+                Interview once. Draft stubs. Pair Figma nodes when it’s unambiguous.
+                Soft answers live in <code>ds.intent.json</code> — Check! never re-asks.
+              </p>
+            </div>
+            <div class="card" id="authority-refuse">
+              <p class="card-kicker">02 · Refuse</p>
+              <h3><span class="cmd">Check!</span></h3>
+              <p>
+                Same inputs → same pass/fail. Reads <code>ds.profile.json</code> + contracts + live Bridge.
+                Proposed stubs fail until you accept them. Never invents Agree.
+              </p>
+            </div>
+            <div class="card" id="authority-display">
+              <p class="card-kicker">03 · Display</p>
+              <h3>Monitor</h3>
+              <p>
+                Optional board. Shows the last gate receipt
+                (<code>.tmp/check-status-pack.json</code>). Soft-skip if missing.
+                Packs are reports — not truth.
+              </p>
+            </div>
+          </div>
+
+          <h3 id="authority-where">Where the rules live</h3>
+          <ul class="compact">
+            <li><code>AGENTS.md</code> — entrypoint agents must follow</li>
+            <li><code>playbook/reference/determinism.md</code> + <code>check-gate.md</code> — the refuse rules</li>
+            <li>Check! scripts + <code>propose-contracts</code> — enforce proposed vs accepted</li>
+            <li>This Guide / site — same story, for humans</li>
+          </ul>
+
+          <h3 id="authority-contracts">Propose → accept → pair</h3>
+          <ol class="compact">
+            <li>Propose stubs (agent or CLI) with <code>opsStatus: proposed</code>.</li>
+            <li>You review and set <code>opsStatus: accepted</code>.</li>
+            <li>Attach a live <code>figma.nodeId</code> via Desktop Bridge when pairing.</li>
+            <li>Say <span class="cmd">Check!</span> — unpaired or proposed work fails until it’s real.</li>
+          </ol>
+          <pre>node bin/propose-contracts.mjs --target &lt;folder&gt; --name Button</pre>
+          <p class="note">
+            Full write-up:
+            <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/determinism.md">determinism.md</a>.
+          </p>
 
           <h2 id="install">Install &amp; use</h2>
 
@@ -162,8 +236,9 @@
               — not the official Figma plugin MCP
             </li>
             <li>
-              Optional: <code>figma-console-monitor</code> sibling /
-              <code>FIGMA_CONSOLE_MONITOR_ROOT</code> for status <strong>reporting only</strong>
+              Optional: a Monitor board next to your DS
+              (<code>figma-console-monitor</code> or Lab) for status reporting only —
+              see <a href="#companions-boards">Shipping vs Lab</a>
             </li>
           </ul>
 
@@ -216,12 +291,12 @@
             <div class="card">
               <p class="card-kicker">Your answers</p>
               <h3><code>ds.intent.json</code></h3>
-              <p>A record of the interview — useful later, not Check! truth.</p>
+              <p>Interview audit trail. Check! never reads it and must not re-interview.</p>
             </div>
             <div class="card">
-              <p class="card-kicker">What the agent uses</p>
+              <p class="card-kicker">What gates use</p>
               <h3><code>ds.profile.json</code></h3>
-              <p>Paths, Figma keys, and which health lanes are on.</p>
+              <p>Paths, Figma keys, and which health lanes are on — runtime policy only.</p>
             </div>
           </div>
 
@@ -318,6 +393,10 @@ node bin/setup-wizard.mjs --target &lt;folder&gt;</pre>
           </p>
 
           <h3 id="operate">5. Check health and ship</h3>
+          <p class="lede">
+            Check! writes a lane receipt to <code>.tmp/check-status-pack.json</code>, then may soft-report to the Monitor.
+            It does not re-run setup.
+          </p>
           <table>
             <thead>
               <tr>
@@ -368,38 +447,80 @@ node bin/setup-wizard.mjs --target &lt;folder&gt;</pre>
               </p>
             </div>
             <div class="card" id="companions-monitor">
-              <p class="card-kicker">Dashboard</p>
+              <p class="card-kicker">Display</p>
               <h3><a href="https://nuclearfessel.github.io/figma-console-monitor/">Monitor</a></h3>
               <p>
-                Optional board that <em>observes</em> systems. After Check!, we may drop a status pack
-                (<code>figma-console-monitor</code> sibling or <code>FIGMA_CONSOLE_MONITOR_ROOT</code>).
-                Soft-skip if absent. Report only — never edit source or treat packs as Figma truth.
+                Optional board for the last <span class="cmd">Check!</span> receipt.
+                Shipping or Lab — same rules. Missing board = soft-skip.
+                Never edit or ship either from here.
               </p>
             </div>
           </div>
+
+          <h3 id="companions-boards">Shipping Monitor vs Lab</h3>
+          <p class="lede">
+            One kit, two possible boards. Same report. Neither ships with <span class="cmd-go">Go!</span>.
+          </p>
+
+          <h4>How to hook one up</h4>
+          <ol class="compact">
+            <li>Clone the board next to your design system (or set an env to its folder).</li>
+            <li>Say <span class="cmd">Check!</span> — ops reports a pack if it finds a board.</li>
+            <li>No board? Check! still finishes. Nothing claims “Monitor updated.”</li>
+          </ol>
+
+          <table class="table-lead">
+            <thead>
+              <tr>
+                <th>Board</th>
+                <th>Folder name</th>
+                <th>Env (optional)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Shipping <span class="note">(default)</span></td>
+                <td><code>figma-console-monitor</code></td>
+                <td><code>FIGMA_CONSOLE_MONITOR_ROOT</code></td>
+              </tr>
+              <tr>
+                <td>Lab</td>
+                <td><code>figma-console-monitor-lab</code></td>
+                <td><code>FIGMA_CONSOLE_MONITOR_LAB_ROOT</code></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <ul class="compact">
+            <li><strong>Use Lab on purpose:</strong> set the Lab env (or point the shipping env at Lab).</li>
+            <li><strong>Both folders present:</strong> shipping wins unless Lab is selected via env/profile.</li>
+            <li><strong>Never:</strong> edit Monitor source, or <span class="cmd-new">New!</span> / <span class="cmd-go">Go!</span> either board from DS ops.</li>
+          </ul>
+          <p class="note">
+            Deep ref:
+            <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/monitor.md">monitor.md</a>.
+          </p>
 
           <h3 id="companions-together">How they fit together</h3>
           <ol class="compact">
             <li>You attach this kit; the agent follows <code>AGENTS.md</code> on your design system.</li>
             <li>For Figma gates, it uses Console MCP + Desktop Bridge against the live file.</li>
             <li>
-              When you say <span class="cmd">Check!</span>, it burns findings it can fix, then may sync a
-              report into the Monitor if that app is present.
+              <span class="cmd">Check!</span> fixes what it can, then may report into shipping Monitor or Lab.
             </li>
             <li>
-              <span class="cmd-new">New!</span> and <span class="cmd-go">Go!</span> always ship the
-              <em>target design system</em> (or this kit when that’s the task) — never the Monitor.
+              <span class="cmd-new">New!</span> / <span class="cmd-go">Go!</span> ship the
+              <em>design system</em> (or this kit) — never either Monitor.
             </li>
           </ol>
           <p class="note">
-            Playbook detail:
-            <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/monitor.md">monitor.md</a>
-            ·
+            Also:
             <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/check-gate.md">check-gate.md</a>.
           </p>
 
           <h2 id="rules">Hard rules</h2>
           <p class="note">
+            AI authors contracts; <span class="cmd">Check!</span> refuses; Monitor only displays.
             These keep the agent on <em>your</em> system — not on a default stack, a canned Agree report, or the monitor app.
           </p>
           <ol class="compact">
@@ -421,13 +542,12 @@ node bin/setup-wizard.mjs --target &lt;folder&gt;</pre>
             </li>
             <li>
               <strong>Monitor is read/report-only.</strong>
-              You may report status packs into Figma Console Monitor when it is present (soft-skip if absent).
-              Never edit, commit, merge, push, release, or run <span class="cmd-new">New!</span> / <span class="cmd-go">Go!</span> on the monitor app.
+              Report into shipping or Lab when present; soft-skip if not.
+              Never edit or <span class="cmd-go">Go!</span> either board from DS ops.
             </li>
             <li>
               <strong>Only the target ships via <span class="cmd-go">Go!</span>.</strong>
-              Ship the design-system repo you are operating (or this ops kit when that is the task).
-              Never ship <code>figma-console-monitor</code>.
+              Ship the design system (or this kit) — never shipping Monitor or Lab.
             </li>
           </ol>
 

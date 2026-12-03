@@ -1,37 +1,63 @@
-# Figma Console Monitor
+# Figma Console Monitor (shipping + Lab)
 
-The monitor **observes** design systems. ds-ops may **report** a status pack into it after Check! so the desktop/phone board matches. It must **never change or ship** the monitor application.
+**AI authors contracts; Check! refuses; Monitor only displays.**
 
-## Hard boundary
+After **Check!**, this kit may **report** a status pack so a running Monitor board shows the receipt. Packs are display-only — never Agree truth. See [determinism.md](determinism.md).
 
-Allowed from ds-ops / Check! / Go! on a target DS:
+## Plain English
 
-- Call the monitor’s sync API / script to write/update the **status pack** consumed by the running app
-- Soft-skip when the monitor repo is absent
+| You want… | Do this |
+| --- | --- |
+| See Check! on a board | Keep a Monitor sibling (or set an env) next to the design system |
+| Use Lab instead of shipping | Set `FIGMA_CONSOLE_MONITOR_LAB_ROOT` (or point the shipping env / `siblingName` at Lab) |
+| No Monitor installed | Nothing — Check! soft-skips and still finishes |
+| Change Monitor itself | Separate task — not part of DS ops / **Go!** |
 
-Forbidden:
+Never edit, commit, merge, push, release, or **Go!** either Monitor from a design-system-ops session.
 
-- Edit files under `figma-console-monitor` (or `FIGMA_CONSOLE_MONITOR_ROOT`) except via that sync API’s own pack outputs if they land in monitor `.tmp`/pack paths the sync owns
-- Scaffold agent/repo rules, contracts, or check scripts into the monitor
-- `git commit` / merge / push / release / tag / branch cleanup in the monitor repo
-- Treat New! / Go! as applying to the monitor
-- “Fix” monitor UI, Electron, scoring, or packaging as part of a DS ops session
+## Two boards
 
-If the monitor itself needs changes, that is a **separate** task outside ds-ops.
+| Board | Put this folder next to your DS | Or set this env |
+| --- | --- | --- |
+| Shipping (default) | `figma-console-monitor` | `FIGMA_CONSOLE_MONITOR_ROOT` |
+| Lab (experiments) | `figma-console-monitor-lab` | `FIGMA_CONSOLE_MONITOR_LAB_ROOT` |
 
-## Resolve monitor root
+Same report rules for both. If both folders exist, shipping wins unless a Lab env (or profile) points at Lab.
 
-1. `process.env.FIGMA_CONSOLE_MONITOR_ROOT` (or profile `monitor.rootEnv`)
-2. Sibling folder named `figma-console-monitor` (or profile `monitor.siblingName`) next to the DS root
+## What Check! does
 
-Requires `lib/sync-system-status.js` in the monitor repo.
+1. Writes `.tmp/check-status-pack.json` (lane receipt).
+2. Merges lane results into the system-status snapshot the board already reads.
+3. Calls the Monitor sync API when a board is found.
+4. If no board is found → soft-skip. Do **not** claim “monitor updated.”
 
-## Soft-skip
+## Profile (optional)
 
-If missing: log skip; Check! offline can still pass. Do **not** claim “monitor updated.”
+Defaults are fine for most setups:
 
-## Sync (report only)
+```json
+"monitor": {
+  "rootEnv": "FIGMA_CONSOLE_MONITOR_ROOT",
+  "labRootEnv": "FIGMA_CONSOLE_MONITOR_LAB_ROOT",
+  "siblingName": "figma-console-monitor",
+  "siblingNames": ["figma-console-monitor", "figma-console-monitor-lab"]
+}
+```
 
-Prefer `require(monitor/lib/sync-system-status.js).sync({ dsRoot })` (or `sdsRoot` alias). Fallback spawn monitor’s sync script with `DS_ROOT` / `SIMPLE_DS_ROOT` set to the target DS.
+## Agent / implementer notes
 
-That sync updates packs the monitor reads. It is not permission to modify the monitor’s source tree or ship the app.
+Resolve order (`templates/scripts/check/report-monitor.mjs`):
+
+1. `FIGMA_CONSOLE_MONITOR_ROOT` (or `monitor.rootEnv`)
+2. `FIGMA_CONSOLE_MONITOR_LAB_ROOT` (or `monitor.labRootEnv`)
+3. Sibling `figma-console-monitor`, then `figma-console-monitor-lab`
+
+Chosen root must contain `lib/sync-system-status.js`.
+
+Sync call (all aliases, so shipping + Lab both work):
+
+```js
+sync({ dsRoot, sdsRoot, dsRootLegacy })
+```
+
+Spawn fallbacks: `scripts/sync-simple-ds-status.mjs` (shipping) → `scripts/sync-fixture-status.mjs` (Lab) → `npm run sync-system-status`. Spawn env sets `DS_ROOT`, `SIMPLE_DS_ROOT`, and `QA_FIXTURE_ROOT` to the target DS.

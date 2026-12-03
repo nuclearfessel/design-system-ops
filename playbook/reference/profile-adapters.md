@@ -1,6 +1,8 @@
 # Profile adapters (`ds.profile.json`)
 
-The profile is the **only** place stack-specific paths and capabilities live.
+The profile is the **only** place stack-specific paths and capabilities live for runtime checks.
+
+**Intent companion:** the setup wizard may also write `ds.intent.json` — a record of interview answers (maturity choice, clone URL, pairing bar, and so on). Agents and Check! lanes read **`ds.profile.json`**, not intent. See [`setup-wizard.md`](setup-wizard.md).
 
 ## Required-ish fields
 

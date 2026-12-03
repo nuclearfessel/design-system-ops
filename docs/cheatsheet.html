@@ -135,7 +135,11 @@
           </p>
 
           <h2 id="legend">Legend</h2>
-          <table>
+          <table class="table-lead">
+            <colgroup>
+              <col class="table-lead-col" />
+              <col />
+            </colgroup>
             <thead>
               <tr>
                 <th>Mark</th>
@@ -163,7 +167,12 @@
           </table>
 
           <h2 id="human">Human commands</h2>
-          <table>
+          <table class="table-lead">
+            <colgroup>
+              <col class="table-lead-col" />
+              <col />
+              <col />
+            </colgroup>
             <thead>
               <tr>
                 <th>Say</th>
@@ -216,7 +225,11 @@
           <p>Skip disabled lanes with an explicit <code>Not checked</code> note.</p>
 
           <h3 id="check-figma">B. Figma Console MCP</h3>
-          <table>
+          <table class="table-lead">
+            <colgroup>
+              <col class="table-lead-col" />
+              <col />
+            </colgroup>
             <thead>
               <tr>
                 <th>Step</th>
@@ -371,7 +384,7 @@
             <tbody>
               <tr>
                 <td>Infancy</td>
-                <td>Bridge yes; no usable implementation root</td>
+                <td>Bridge yes; no usable code / no product host → ops-home</td>
                 <td><code>greenfield</code></td>
               </tr>
               <tr>
@@ -381,7 +394,7 @@
               </tr>
               <tr>
                 <td>Disconnected</td>
-                <td>Looks complete; ops connectivity weak</td>
+                <td>Figma + code present; parity/ops unpaired or weak</td>
                 <td><code>connect</code></td>
               </tr>
               <tr>
@@ -396,8 +409,18 @@
             <pre>Classify maturity and draft ds.profile.json.</pre>
           </div>
 
-          <h2 id="cli">apply-templates CLI</h2>
-          <p>From the <strong>kit</strong> root:</p>
+          <h2 id="cli">Setup wizard CLI</h2>
+          <p>From the <strong>kit</strong> root — interview or preset; writes intent + profile:</p>
+          <pre>npm run setup -- --target &lt;folder&gt;
+node bin/setup-wizard.mjs --target &lt;folder&gt; [--clone &lt;git-url&gt;] [--yes] [--force]
+node bin/setup-wizard.mjs --target &lt;folder&gt; --preset infancy|partial|disconnected --yes</pre>
+          <p class="note">
+            Then pair contracts. Say Check! / Go! only when you mean them.
+            See <a href="guide.html#setup">Run setup</a> in the Guide.
+          </p>
+
+          <h2 id="cli-apply">apply-templates CLI</h2>
+          <p>From the <strong>kit</strong> root (manual / fallback):</p>
           <pre>node bin/apply-templates.mjs \
   --mode greenfield|connect|fill-gaps \
   --target &lt;dsRoot&gt; \
@@ -501,12 +524,23 @@
             <pre>Enable only applicable check lanes for this stack. Skip Storybook if we have none.</pre>
           </div>
 
-          <h3 id="prompts-scaffold">Scaffold / connect</h3>
+          <h3 id="prompts-scaffold">Setup / scaffold / connect</h3>
+          <div class="prompt">
+            <label>Setup wizard</label>
+            <pre>Run the setup wizard. Interview me and write ds.intent.json and ds.profile.json.</pre>
+          </div>
+          <div class="prompt">
+            <label>Figma-only ops-home</label>
+            <pre>Create an ops-home for this Figma-only library and apply greenfield templates. No product code host yet.</pre>
+          </div>
           <div class="prompt">
             <pre>Apply greenfield templates for this Figma-only library.</pre>
           </div>
           <div class="prompt">
             <pre>Connect this existing design system — do not change product components.</pre>
+          </div>
+          <div class="prompt">
+            <pre>This DS is Disconnected: Figma and code exist but are unpaired. Connect overlay and pair contracts gradually. Never invent Agree.</pre>
           </div>
           <div class="prompt">
             <pre>Fill gaps only. Do not overwrite product sources or docs stories.</pre>
@@ -515,6 +549,9 @@
           <h3 id="prompts-contracts">Contracts / Figma</h3>
           <div class="prompt">
             <pre>Pair contracts for all public exports. Attach figma.nodeId when unambiguous.</pre>
+          </div>
+          <div class="prompt">
+            <pre>Pair what we can. Leave unpaired published masters as findings or defer with blockers — do not fake Agree.</pre>
           </div>
           <div class="prompt">
             <pre>Treat _ and . prefixed Figma components as unpublished.</pre>

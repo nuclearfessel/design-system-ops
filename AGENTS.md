@@ -9,12 +9,14 @@ Change the **target design-system repository** (or this ops kit when the task is
 2. [`playbook/README.md`](playbook/README.md).
 3. Refs under [`playbook/reference/`](playbook/reference/) as needed — do not invent steps that contradict them:
    - `maturity.md` — Infancy / Partial / Disconnected / Wired
-   - `profile-adapters.md` — `ds.profile.json`
-   - `connect-existing.md` — existing / Carbon-class systems
+   - `setup-wizard.md` — interview / CLI that writes intent + profile
+   - `design-only.md` — Figma-only / no product host (ops-home)
+   - `profile-adapters.md` — `ds.profile.json` (runtime); intent is optional companion
+   - `connect-existing.md` — Disconnected / unpaired Figma+code
    - `check-gate.md` — **Check!**
    - `ship-commands.md` — **New!** / **Go!**
    - `monitor.md` — monitor is report-only
-4. Work in the **target DS root**. Keep this kit available (sibling clone is fine) for `bin/apply-templates.mjs`.
+4. Work in the **target DS root**. Keep this kit available (sibling clone is fine) for `bin/setup-wizard.mjs` and `bin/apply-templates.mjs`.
 
 ## Attach to a session
 
@@ -31,16 +33,22 @@ No IDE-specific install is required. The playbook is plain Markdown under `playb
 
 ## Operating loop
 
-1. **Inventory** — Bridge first when available (reconnect, diagnose, list open files); then the target repo.
-2. **Classify** maturity (`playbook/reference/maturity.md`).
-3. **Profile** — draft or load `ds.profile.json` at the target root from `templates/profiles/*.example.json`. Enable only applicable lanes.
-4. **Scaffold / connect** from this kit root (do not restyle product UI):
+1. **Inventory** — Bridge first when available (reconnect, diagnose, list open files); then the target repo (if any).
+2. **Setup** — prefer the setup wizard / interview ([`setup-wizard.md`](playbook/reference/setup-wizard.md)) before hand-copying an example profile:
+
+```bash
+node bin/setup-wizard.mjs --target <dsRoot>
+```
+
+   It writes `ds.intent.json` (answers) + `ds.profile.json` (runtime). Optional `--clone <git-url>`; optional apply-templates.
+3. **Classify / outcomes** — confirm maturity (`playbook/reference/maturity.md`). No usable code → [`design-only.md`](playbook/reference/design-only.md). Figma + code unpaired → [`connect-existing.md`](playbook/reference/connect-existing.md).
+4. **Scaffold / connect** if the wizard did not apply templates (do not restyle product UI):
 
 ```bash
 node bin/apply-templates.mjs --mode greenfield|connect|fill-gaps --target <dsRoot> --profile <profile.json>
 ```
 
-5. **Pair contracts** under `paths.contractsDir`; attach `figma.nodeId` via Console MCP when unambiguous. Composition allowlist and `_`/`.` unpublished rules: see `playbook/reference/check-gate.md`.
+5. **Pair contracts** under `paths.contractsDir`; attach `figma.nodeId` via Console MCP when unambiguous. Composition allowlist and `_`/`.` unpublished rules: see `playbook/reference/check-gate.md`. Never invent Agree for unpaired gaps.
 6. Obey **user commands** only when the human says them:
 
 | Command | Meaning |

@@ -26,7 +26,7 @@
 | --- | --- |
 | Infancy | Bridge yes; no usable implementation root |
 | Partial | Some implementation + Figma; ops or product lanes missing |
-| Disconnected | Implementation + tokens + docs look “complete”; ops connectivity weak |
+| Disconnected | Figma + code present; parity/ops not wired (Agree unpaired or weak) |
 | Wired | Profile + contracts + enabled checks + Figma gate habit + monitor hook |
 
 ## Scaffold per missing lane
@@ -46,3 +46,8 @@
 
 Infancy → Partial when implementation appears.  
 Partial / Disconnected → Wired when contracts + enabled checks + live Figma gate + status/monitor are connected.
+
+**Setup paths**
+
+- No usable code / no product host yet → [`design-only.md`](design-only.md) (ops-home + Figma-first Check!).
+- Figma + code exist but unpaired → [`connect-existing.md`](connect-existing.md) (connect overlay + pair gradually; never fake Agree).

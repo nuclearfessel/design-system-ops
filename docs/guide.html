@@ -78,7 +78,10 @@
                   <ul>
                     <li><a href="#prereqs">Prerequisites</a></li>
                     <li><a href="#attach">Attach an agent</a></li>
-                    <li><a href="#classify">Classify &amp; connect</a></li>
+                    <li><a href="#setup">Run setup</a></li>
+                    <li><a href="#classify">Classify reference</a></li>
+                    <li><a href="#design-only">Design-only</a></li>
+                    <li><a href="#disconnected">Disconnected</a></li>
                     <li><a href="#operate">Check health &amp; ship</a></li>
                   </ul>
                 </details>
@@ -175,49 +178,146 @@
             <pre>Follow design-system-ops AGENTS.md.</pre>
           </div>
 
-          <h3 id="classify">3. Classify, then connect</h3>
-          <p>From the kit root, pick a mode for the target. Do not restyle product components.</p>
-          <pre>node bin/apply-templates.mjs --mode greenfield|connect|fill-gaps \
-  --target &lt;dsRoot&gt; --profile &lt;profile.json&gt;</pre>
+          <h3 id="setup">3. Run setup</h3>
+          <p class="lede">
+            The setup wizard is a short interview. It asks where your system is today, where files should
+            live, and a few preferences — then prepares the folder for you.
+          </p>
+
+          <div class="setup-flow" aria-label="Setup flow">
+            <div class="setup-flow-step">
+              <p class="card-kicker">01</p>
+              <h3>Answer questions</h3>
+              <p>Maturity, folder, Figma keys, lanes.</p>
+            </div>
+            <div class="setup-flow-step">
+              <p class="card-kicker">02</p>
+              <h3>Optional clone</h3>
+              <p>Paste a GitHub/GitLab URL into an empty folder.</p>
+            </div>
+            <div class="setup-flow-step">
+              <p class="card-kicker">03</p>
+              <h3>Two files</h3>
+              <p>Intent (answers) + profile (what the agent uses).</p>
+            </div>
+            <div class="setup-flow-step">
+              <p class="card-kicker">04</p>
+              <h3>Apply templates</h3>
+              <p>Optional ops overlay — never restyles your UI.</p>
+            </div>
+            <div class="setup-flow-step">
+              <p class="card-kicker">05</p>
+              <h3>You stay in charge</h3>
+              <p>Pair contracts; say Check! / Go! when you mean them.</p>
+            </div>
+          </div>
+
+          <div class="two-files" aria-label="Intent vs profile">
+            <div class="card">
+              <p class="card-kicker">Your answers</p>
+              <h3><code>ds.intent.json</code></h3>
+              <p>A record of the interview — useful later, not Check! truth.</p>
+            </div>
+            <div class="card">
+              <p class="card-kicker">What the agent uses</p>
+              <h3><code>ds.profile.json</code></h3>
+              <p>Paths, Figma keys, and which health lanes are on.</p>
+            </div>
+          </div>
+
+          <p>From the <strong>kit</strong> root:</p>
+          <pre>npm run setup -- --target &lt;folder&gt;
+# or
+node bin/setup-wizard.mjs --target &lt;folder&gt;</pre>
+          <div class="prompt">
+            <label>Or say to the agent</label>
+            <pre>Run the setup wizard. Interview me and write ds.intent.json and ds.profile.json.</pre>
+          </div>
+          <p class="note">
+            Full question list:
+            <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/setup-wizard.md">setup-wizard.md</a>.
+            Manual <code>apply-templates</code> remains available if you skip the wizard.
+          </p>
+
+          <h3 id="classify">4. Classify reference</h3>
+          <p>
+            The wizard is choosing among these stages. You can still map them by hand.
+            Do not restyle product components.
+          </p>
           <table>
             <thead>
               <tr>
                 <th>Stage</th>
-                <th>Rule of thumb</th>
+                <th>In plain terms</th>
                 <th>Mode</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>Infancy</strong></td>
-                <td>Bridge libraries; little or no code</td>
+                <td>Mostly Figma; little or no product code / host</td>
                 <td><code>greenfield</code></td>
               </tr>
               <tr>
                 <td><strong>Partial</strong></td>
-                <td>Some code + Figma; gaps</td>
+                <td>Some code and Figma, with gaps</td>
                 <td><code>fill-gaps</code></td>
               </tr>
               <tr>
                 <td><strong>Disconnected</strong></td>
-                <td>Rich product DS; weak ops</td>
+                <td>Figma and code both exist; not paired yet</td>
                 <td><code>connect</code></td>
               </tr>
               <tr>
                 <td><strong>Wired</strong></td>
-                <td>Profile + contracts + checks + monitor hook</td>
+                <td>Profile, contracts, checks, and monitor hook in place</td>
                 <td>Operate</td>
               </tr>
             </tbody>
           </table>
+
+          <div class="grid-3 outcome-cards" aria-label="Setup outcomes">
+            <div class="card">
+              <p class="card-kicker">Outcome</p>
+              <h3><a href="#design-only">Design-only</a></h3>
+              <p>Figma-first ops-home. Live Figma is the practical authority until code appears.</p>
+            </div>
+            <div class="card">
+              <p class="card-kicker">Outcome</p>
+              <h3>Partial</h3>
+              <p>Fill gaps; turn on only the lanes you have. Start pairing what you can.</p>
+            </div>
+            <div class="card">
+              <p class="card-kicker">Outcome</p>
+              <h3><a href="#disconnected">Disconnected</a></h3>
+              <p>Both sides exist. Contracts define the pair — never invent Agree.</p>
+            </div>
+          </div>
+
+          <h3 id="design-only">Design-only (Infancy)</h3>
           <p>
-            Draft or load <code>ds.profile.json</code> at the target root. Enable only applicable lanes.
-            Pair contracts; attach <code>figma.nodeId</code> via Console MCP when unambiguous.
-            Pairing doesn’t make Figma the boss — it binds Figma and code to the same schema so
-            Agree can fail either side when they drift.
+            No usable product code — and maybe no GitHub/GitLab host yet. Easiest: run the wizard and
+            pick “Mostly Figma only,” or use
+            <code>--preset infancy</code>. That creates a thin ops folder, writes intent + profile, and
+            can apply greenfield templates. Check! stays Figma-first; push soft-skips until a remote exists.
+          </p>
+          <p class="note">
+            Playbook:
+            <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/design-only.md">design-only.md</a>.
           </p>
 
-          <h3 id="operate">4. Check health and ship</h3>
+          <h3 id="disconnected">Disconnected (unpaired)</h3>
+          <p>
+            Figma and code both exist but aren’t wired for parity. Easiest: wizard → “not paired yet,”
+            optional git clone into an empty folder, then <code>--mode connect</code>. Pair contracts
+            gradually. Unpaired gaps are real findings or deferred with blockers — never invent Agree.
+          </p>
+          <p class="note">
+            Playbook:
+            <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/connect-existing.md">connect-existing.md</a>.
+          </p>
+
+          <h3 id="operate">5. Check health and ship</h3>
           <table>
             <thead>
               <tr>

@@ -942,18 +942,36 @@ th {
 
 .stage {
   padding: 12px;
-  min-height: 72px;
+  min-height: 118px;
   color: #111;
   font-weight: 800;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: 6px;
 }
 
 .stage small {
   font-weight: 500;
   opacity: 0.75;
   font-size: 11px;
+}
+
+.stage strong {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.stage span {
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.4;
+  opacity: 0.9;
+}
+
+.stage code {
+  background: rgba(255, 255, 255, 0.35);
+  border-color: rgba(0, 0, 0, 0.12);
+  font-size: 0.95em;
 }
 
 .s1 {

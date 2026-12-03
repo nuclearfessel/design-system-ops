@@ -1,6 +1,7 @@
 /**
- * Guide/Changelog side nav: always open on desktop, collapsible drawer on
- * tablet/phone. Close the drawer after a section/version jump on small screens.
+ * Guide/Cheat sheet side nav: always open on desktop, collapsible drawer on
+ * tablet/phone. Close the drawer after a section jump on small screens.
+ * Matches Figma Console Monitor docs/toc-panel.js.
  */
 (function () {
   var mq = window.matchMedia("(min-width: 881px)");

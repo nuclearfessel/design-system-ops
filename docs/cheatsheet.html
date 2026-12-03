@@ -2,7 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
     <title>Command cheat sheet — design-system-ops</title>
     <meta
       name="description"
@@ -88,6 +91,17 @@
             </ul>
           </nav>
         </details>
+        <script>
+          (function () {
+            var panel = document.currentScript && document.currentScript.previousElementSibling;
+            if (!panel || !panel.classList.contains("toc-panel")) return;
+            try {
+              panel.open = window.matchMedia("(min-width: 881px)").matches;
+            } catch (error) {
+              panel.open = true;
+            }
+          })();
+        </script>
 
         <main id="main" class="guide-main">
           <h1>Command cheat sheet</h1>

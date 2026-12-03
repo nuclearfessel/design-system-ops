@@ -348,7 +348,7 @@ p {
   border-bottom: 1px solid var(--wired);
 }
 
-/* Side nav — same behavior as Figma Console Monitor Guide:
+/* Side nav — match Figma Console Monitor Guide:
    desktop sticky accordion column; ≤880px sticky “On this page” overlay drawer. */
 .guide-page .guide-layout {
   display: grid;
@@ -359,9 +359,20 @@ p {
   min-width: 0;
 }
 
+/* Desktop: TOC panel always expanded; summary hidden.
+   Sticky lives on .toc-panel (not the inner nav) so the stick
+   containing block is the tall .guide-layout row, not the short details. */
 .toc-panel {
   margin: 0;
   min-width: 0;
+}
+
+@media (min-width: 881px) {
+  .toc-panel {
+    position: sticky;
+    top: 1rem;
+    align-self: start;
+  }
 }
 
 .toc-panel > .toc-panel-summary {
@@ -395,18 +406,20 @@ p {
   transform: rotate(-135deg);
 }
 
+.guide-toc {
+  padding: 0.85rem 0.95rem 1rem;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+
 .guide-page .guide-toc {
   --toc-inline: 0.95rem;
   --toc-row-height: calc(2rem + 4px);
-  position: sticky;
-  top: 1rem;
   max-height: calc(100vh - 2rem);
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 0;
-  background: var(--panel);
-  border: 1px solid var(--rule);
-  border-radius: 8px;
 }
 
 .guide-page .guide-toc > ul {
@@ -610,7 +623,7 @@ p {
     padding-block: 1.25rem 2.5rem;
   }
 
-  /* Sticky control; open list overlays content (does not push layout) */
+  /* Sticky TOC control; open list overlays content (does not push layout) */
   .toc-panel {
     position: sticky;
     top: max(0.5rem, env(safe-area-inset-top, 0px));
@@ -653,15 +666,23 @@ p {
     border-radius: 0 0 8px 8px;
     background: var(--panel);
     box-shadow: 0 14px 32px rgba(12, 12, 13, 0.16);
+  }
+
+  /* Absolute children can still paint when <details> is closed — force hide. */
+  .toc-panel:not([open]) > .guide-toc {
+    display: none;
+  }
+
+  html[data-theme="dark"] .toc-panel > .guide-toc {
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  .guide-page .guide-toc {
     max-height: min(55vh, 22rem);
     overflow-y: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     --toc-row-height: 2.75rem;
-  }
-
-  html[data-theme="dark"] .toc-panel > .guide-toc {
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
   }
 }
 

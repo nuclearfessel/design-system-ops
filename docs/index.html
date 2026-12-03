@@ -142,10 +142,43 @@
             <p>Every command, CLI, and copy-paste prompt on one page when you need a reminder.</p>
           </div>
           <div class="card">
-            <h3><a href="https://docs.figma-console-mcp.southleft.com/">Console MCP</a></h3>
-            <p>The Desktop Bridge that makes live Figma checks possible (not the official Figma plugin MCP).</p>
+            <h3><a href="guide.html#companions">MCP &amp; Monitor</a></h3>
+            <p>How this kit talks to Figma Console MCP and the optional Monitor board.</p>
           </div>
         </div>
+
+        <h2 id="companions">How it fits with Console MCP &amp; Monitor</h2>
+        <p class="lede">
+          Three pieces, three jobs. This kit is the <em>playbook</em> the agent follows.
+          <a href="https://docs.figma-console-mcp.southleft.com/">Figma Console MCP</a> (with Desktop Bridge in Figma)
+          is the <em>live pipe</em> into open Figma files. Optional
+          <a href="https://nuclearfessel.github.io/figma-console-monitor/">Figma Console Monitor</a>
+          is a <em>dashboard</em> that can show status after a Check! — it doesn’t decide pass/fail.
+        </p>
+        <ul class="compact">
+          <li>
+            <strong>Figma Console MCP / Desktop Bridge</strong> —
+            Required when you want Figma gates. The agent reconnects, lists open files, refreshes variables,
+            and audits against the real library. Use this MCP — not the official Figma plugin MCP —
+            for those checks. Docs:
+            <a href="https://docs.figma-console-mcp.southleft.com/">figma-console-mcp</a>.
+          </li>
+          <li>
+            <strong>Figma Console Monitor</strong> —
+            Optional. After <span class="cmd">Check!</span>, this kit may report a status pack so the
+            desktop/phone board matches what just ran. If the Monitor isn’t around, we soft-skip —
+            offline checks can still pass. We never edit or ship the Monitor from here.
+          </li>
+          <li>
+            <strong>design-system-ops</strong> —
+            Owns the loop: profile, contracts, Check!, New!, Go! on <em>your</em> design system.
+            It asks MCP for live Figma truth, and may nudge the Monitor with a report afterward.
+          </li>
+        </ul>
+        <p class="note">
+          More detail in the <a href="guide.html#companions">Guide</a>
+          and <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/monitor.md">monitor.md</a>.
+        </p>
 
         <h2>Maturity</h2>
         <p class="lede">

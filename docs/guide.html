@@ -83,6 +83,16 @@
                   </ul>
                 </details>
               </li>
+              <li>
+                <details class="guide-toc-acc">
+                  <summary><a href="#companions">MCP &amp; Monitor</a></summary>
+                  <ul>
+                    <li><a href="#companions-mcp">Console MCP</a></li>
+                    <li><a href="#companions-monitor">Monitor</a></li>
+                    <li><a href="#companions-together">How they fit</a></li>
+                  </ul>
+                </details>
+              </li>
               <li><a href="#rules">Hard rules</a></li>
               <li><a href="cheatsheet.html">Cheat sheet →</a></li>
             </ul>
@@ -226,6 +236,58 @@
             </tbody>
           </table>
           <p>Full command surface: <a href="cheatsheet.html">Cheat sheet</a>.</p>
+
+          <h2 id="companions">How this kit fits with Console MCP &amp; Monitor</h2>
+          <p class="lede">
+            You don’t need every piece on day one, but it helps to know who does what.
+            This kit is the playbook. Console MCP is the live Figma connection.
+            The Monitor is an optional board that can display what Check! already decided.
+          </p>
+
+          <h3 id="companions-mcp">Figma Console MCP / Desktop Bridge</h3>
+          <p>
+            When Figma health matters, the agent talks to
+            <a href="https://docs.figma-console-mcp.southleft.com/">Figma Console MCP</a>
+            through the <strong>Desktop Bridge</strong> inside Figma Desktop — not the official Figma plugin MCP.
+            That’s how it reconnects, sees open files, refreshes variable caches, and attaches
+            <code>figma.nodeId</code> values when pairing contracts.
+            Without Bridge, offline lanes in the profile can still run; Figma Agree simply isn’t available.
+          </p>
+
+          <h3 id="companions-monitor">Figma Console Monitor</h3>
+          <p>
+            <a href="https://nuclearfessel.github.io/figma-console-monitor/">Figma Console Monitor</a>
+            is a separate desktop/phone app that <em>observes</em> design systems.
+            After a <span class="cmd">Check!</span>, this kit may report a status pack into it
+            (sibling folder <code>figma-console-monitor</code>, or <code>FIGMA_CONSOLE_MONITOR_ROOT</code>)
+            so Status and Health match what just ran.
+            If the Monitor isn’t installed, we soft-skip and keep going — we never pretend it updated.
+          </p>
+          <p>
+            Important boundary: from a design-system-ops session we only <strong>report</strong>.
+            We don’t edit Monitor source, run <span class="cmd-new">New!</span> / <span class="cmd-go">Go!</span>
+            on it, or treat its packs as Figma truth.
+          </p>
+
+          <h3 id="companions-together">How they fit together</h3>
+          <ol class="compact">
+            <li>You attach this kit; the agent follows <code>AGENTS.md</code> on your design system.</li>
+            <li>For Figma gates, it uses Console MCP + Desktop Bridge against the live file.</li>
+            <li>
+              When you say <span class="cmd">Check!</span>, it burns findings it can fix, then may sync a
+              report into the Monitor if that app is present.
+            </li>
+            <li>
+              <span class="cmd-new">New!</span> and <span class="cmd-go">Go!</span> always ship the
+              <em>target design system</em> (or this kit when that’s the task) — never the Monitor.
+            </li>
+          </ol>
+          <p class="note">
+            Playbook detail:
+            <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/monitor.md">monitor.md</a>
+            ·
+            <a href="https://github.com/nuclearfessel/design-system-ops/blob/master/playbook/reference/check-gate.md">check-gate.md</a>.
+          </p>
 
           <h2 id="rules">Hard rules</h2>
           <p class="note">
